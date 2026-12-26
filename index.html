@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schul-Lernwelt</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4fa;color:#25232b;font:17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;margin:0}
+.hero{background:linear-gradient(135deg,#3b2a8c,#7b2d8b 55%,#e0605a);color:#fff;padding:38px 18px 64px}.in{max-width:920px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(34px,7vw,52px);margin:12px 0 6px}.hero p{margin:0;font-size:18px}
+main{max-width:956px;margin:-36px auto 0;padding:0 18px 40px}
+.faecher{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.fach{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:20px;padding:20px;text-decoration:none;color:inherit;border-top:8px solid var(--f);box-shadow:0 6px 18px rgba(37,35,43,.1)}
+.fach:active{transform:scale(.98)}.fach:focus-visible{outline:4px solid var(--f);outline-offset:3px}
+.fach .e{font-size:44px;line-height:1.1}.fach h2{font-size:25px}.fach .t{color:#5f5a68}
+.kind{border-top:1px solid #ebe8f2;padding-top:7px;margin-top:3px;font-size:15px}.kind b{display:flex;justify-content:space-between;gap:8px}
+.bar{height:9px;border-radius:9px;background:#ebe8f2;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--f);border-radius:9px}
+.los{margin-top:auto;padding-top:10px;font-weight:800;color:var(--f)}
+.konto{background:#fff;border-radius:20px;padding:18px 20px;margin-top:18px;box-shadow:0 6px 18px rgba(37,35,43,.08)}.konto h2{font-size:21px;margin-bottom:4px}
+.zeile{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-top:1px solid #ebe8f2;padding:9px 0}.zeile b{flex:1 1 120px}
+.klein{font-size:15px;color:#5f5a68;margin:6px 0 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in"><div class="pill">Klasse 5</div><h1>Schul-Lernwelt</h1><p>Welches Fach möchtest du üben?</p></div></header>
+<main><div class="faecher" id="faecher"></div><section class="konto" id="konto"></section></main>
+<script>// ================= CREDIT-KONTO: ein Konto pro Kind über alle Fächer =================
+// Jedes Fach speichert die dort verdienten Credits im eigenen Lernstand. Das Konto ist die Summe über alle Fächer.
+// Ein Kind wird am Namen erkannt (Groß-/Kleinschreibung egal). Neues Fach oder neues Thema: hier eine Zeile ergänzen, alte Zeilen stehen lassen.
+const KONTO_FAECHER = [
+  { fach:"deutsch", prof:"deutsch-profile-v1", prog:"deutsch-maerchen-grammatik-v1" },
+  { fach:"nawi", prof:"nawi-profile-v1", prog:"nawi-voegel-v1" },
+  { fach:"gewi", prof:"gewi-profile-v1", prog:"gewi5-lernplattform-v1" } ];
+const Konto = (() => {
+  const lies = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(e) { return null; } };
+  const gleich = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  const kinder = f => (lies(f.prof) || { list:[] }).list || [];
+  // alle Lernstände eines Kindes: [{ fach, key, P }]
+  const staende = name => KONTO_FAECHER.flatMap(f => kinder(f).filter(k => gleich(k.name, name)).map(k => ({ fach:f.fach, key:f.prog + ":" + k.id, P:lies(f.prog + ":" + k.id) || {} })));
+  const summe = P => P.creditSumme == null ? P.credits || 0 : P.creditSumme;
+  return { staende, gleich,
+    namen:() => KONTO_FAECHER.flatMap(kinder).map(k => k.name.trim()).filter((n, i, l) => l.findIndex(x => gleich(x, n)) === i),
+    stand:name => staende(name).reduce((s, x) => s + (x.P.credits || 0), 0),
+    gesamt:name => staende(name).reduce((s, x) => s + summe(x.P), 0),
+    // n Credits ausgeben, wenn nötig aus mehreren Fächern zusammen; false = zu wenig
+    zahle(name, n, zuerst){ const l = staende(name).sort((a, b) => (b.key === zuerst) - (a.key === zuerst)); if(l.reduce((s, x) => s + (x.P.credits || 0), 0) < n) return false;
+      for(const x of l){ const t = Math.min(n, x.P.credits || 0); if(t <= 0) continue; x.P.creditSumme = summe(x.P); x.P.credits -= t; n -= t; localStorage.setItem(x.key, JSON.stringify(x.P)); } return true; },
+    zahl(n){ const g = Math.floor(n), b = ["", "¼", "½", "¾"][Math.round((n - g) * 4)]; return b ? (g || "") + b : String(g); } };
+})();
+</script>
+<script>
+// ================= FÄCHER AUF DER HAUPTSEITE =================
+// Neues Fach: hier eine Zeile ergänzen, dazu eine Zeile in kern/konto.js und den Ordner in build.py. kapitel = Zahl der Kapitel
+const FAECHER = [
+  { fach:"deutsch", name:"Deutsch", thema:"Märchen und Grammatik", emoji:"📚", farbe:"#7b2d5b", kapitel:11 },
+  { fach:"nawi", name:"NaWi", thema:"Die Vögel", emoji:"🐦", farbe:"#137a8c", kapitel:4 },
+  { fach:"gewi", name:"Gewi", thema:"Erde und Mensch", emoji:"🌍", farbe:"#4a5fc0", kapitel:8 } ];
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+function zeige(){
+  const namen = Konto.namen();
+  document.getElementById("faecher").innerHTML = FAECHER.map(f => {
+    const kinder = namen.map(n => [n, Konto.staende(n).filter(s => s.fach === f.fach)]).filter(([, l]) => l.length).map(([n, l]) => {
+      const fertig = Math.min(f.kapitel, Object.values(l[0].P).filter(p => p && typeof p === "object" && (p.testDone || p.stars)).length);
+      return `<div class="kind"><b><span>👤 ${esc(n)}</span><span>${fertig} von ${f.kapitel}</span></b><div class="bar"><i style="width:${fertig / f.kapitel * 100}%"></i></div></div>`; }).join("");
+    return `<a class="fach" href="${f.fach}/" style="--f:${f.farbe}"><span class="e">${f.emoji}</span><h2>${f.name}</h2><span class="t">${f.thema}</span>${kinder ? `<small class="klein">Abgeschlossene Kapitel</small>` + kinder : ""}<span class="los">Los geht’s →</span></a>`; }).join("");
+  document.getElementById("konto").innerHTML = `<h2>🪙 Credits für Pong</h2>` + (namen.length ? namen.map(n => `<div class="zeile"><b>👤 ${esc(n)}</b><span>${Konto.zahl(Konto.stand(n))} zum Spielen übrig</span><span>⭐ ${Konto.zahl(Konto.gesamt(n))} gesammelt</span></div>`).join("") : "")
+    + `<p class="klein">Jedes Kind hat ein eigenes Konto für alle Fächer. Wichtig: Schreib deinen Namen in jedem Fach gleich. Pong findest du in jedem Fach.</p>`;
+}
+zeige(); addEventListener("pageshow", zeige); addEventListener("storage", zeige);
+</script>
+</body>
+</html>
