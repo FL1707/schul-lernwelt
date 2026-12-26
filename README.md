@@ -2,7 +2,7 @@
 
 Eine Lernseite für Klasse 5 mit den Fächern Deutsch, NaWi und Gewi: https://fl1707.github.io/schul-lernwelt/
 
-- `index.html`: Hauptseite. `deutsch/`, `nawi/`, `gewi/`: die Fächer. `nawi/fische/`: früheres Thema.
+- `index.html`: Hauptseite. `deutsch/`, `nawi/`, `gewi/`: die Fächer. Frühere Themen: `nawi/fische/`, `gewi/erde-und-mensch/` (aus `quellcode/gewi-erde/`).
 - Diese Seiten nicht von Hand ändern. Sie entstehen aus `quellcode/` mit `python3 build.py` (Ausnahme: `nawi/fische/`, das ist ein fertiges Archiv).
 
 ## Aufbau

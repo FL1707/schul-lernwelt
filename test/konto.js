@@ -18,17 +18,19 @@ ok('1 Credit bezahlt (¾ NaWi + ¼ Deutsch)',s[0].credits===0&&s[1].credits===.2
 ok('NaWi-Test bleibt fertig',s[0].koerperbau.stars===2);await p.goto(U+'nawi/#');await w();ok('jetzt ¼, Pong gesperrt',/🔒 ¼/.test(await txt('.pongkarte[href="#pong"]')));
 ok('Tagesziel 3 ohne Termin',/3/.test(await txt('.plan >> nth=0'))&&/Tagesziel/.test(await txt('.plan >> nth=0'))&&!/Klassenarbeit/.test(await txt('.plan >> nth=0')));ok('Frühere Themen',await p.locator('.frueher a[href="fische/"]').count()===1);
 // Gewi: Profil anlegen, alten Stand übernehmen
-await p.goto(U+'gewi/');await w();ok('Namen vorgeschlagen',await p.locator('#pandere button').count()===2);await shot('gewi_profil');await p.locator('#pandere button',{hasText:'Mia'}).click();await w();ok('Frage nach altem Stand',await p.locator('#altja').count()===1);await shot('gewi_alt');await p.click('#altja');await w();
+await p.goto(U+'gewi/erde-und-mensch/');await w();ok('Namen vorgeschlagen',await p.locator('#pandere button').count()===2);await shot('gewi_profil');await p.locator('#pandere button',{hasText:'Mia'}).click();await w();ok('Frage nach altem Stand',await p.locator('#altja').count()===1);await shot('gewi_alt');await p.click('#altja');await w();
 const g=await p.evaluate(()=>{const c=JSON.parse(localStorage['gewi-profile-v1']).cur;return [JSON.parse(localStorage['gewi5-lernplattform-v1:'+c]),!!localStorage['gewi5-lernplattform-v1']];});
 ok('Gewi übernommen',g[0].gewi.stars===3&&g[0].gewi.ex.g1&&g[0].himmel.notes.x==='Text'&&g[0].himmel.ex.h1);ok('alter Stand bleibt liegen',g[1]);ok('keine zweite Frage',await p.locator('#altja').count()===0);ok('Konto auch in Gewi',/¼/.test(await txt('.pongkarte[href="#pong"]')));
-await p.goto(U+'gewi/#profil');await w();await p.fill('#pname','MIA');await p.click('#padd');ok('doppelter Name abgelehnt',await p.locator('#pdoppelt:not(.hidden)').count()===1);
-await p.goto(U+'gewi/#himmel:practice');await w();ok('Himmel h1 geschafft',/fertig/.test(await p.locator('[data-ex=h1]').getAttribute('class')));
+await p.goto(U+'gewi/erde-und-mensch/#profil');await w();await p.fill('#pname','MIA');await p.click('#padd');ok('doppelter Name abgelehnt',await p.locator('#pdoppelt:not(.hidden)').count()===1);
+await p.goto(U+'gewi/erde-und-mensch/#himmel:practice');await w();ok('Himmel h1 geschafft',/fertig/.test(await p.locator('[data-ex=h1]').getAttribute('class')));
+await p.goto(U+'gewi/');await shot('gewi_bald');await p.click('a[href="erde-und-mensch/"]');await w();ok('Früheres Thema mit Fortschritt',/3 von 24/.test(await txt('.hero')));await p.click('.hero a[href="../"]');await p.waitForURL(U+'gewi/');ok('zurück zu Gewi',true);
+await p.goto(U+'gewi/#himmel');await p.waitForURL('**/erde-und-mensch/#himmel');await w();ok('alter Kapitellink',/Himmelsrichtungen/.test(await txt('h1')));
 // Deutsch: Termin
 await p.goto(U+'deutsch/');await w();ok('Deutsch Klassenarbeit bis 13.1.27',Date.now()>Date.parse('2027-01-14')||/Klassenarbeit/.test(await txt('.plan >> nth=0')));
 // Rückkehr zur Hauptseite, Fische
-await p.click('.hero a[href="../"]');await w();ok('zurück zur Hauptseite',await p.title()==='Schul-Lernwelt'&&/1 von 8/.test(await txt('#faecher')));await shot('start2');
+await p.click('.hero a[href="../"]');await w();ok('zurück zur Hauptseite',await p.title()==='Schul-Lernwelt'&&/Steinzeit/.test(await txt('#faecher')));await shot('start2');
 await p.goto(U+'nawi/fische/');await w();ok('Fische öffnet mit NaWi-Profil',/mia/i.test(await txt('.hero')));await shot('fische');await p.click('.hero a[href="../"]');await p.waitForURL(U+'nawi/');ok('zurück zu NaWi',/NaWi/.test(await p.title()));
-for(const x of [320,375]){await p.setViewportSize({width:x,height:800});for(const h of ['','nawi/','gewi/','gewi/#profil','deutsch/','nawi/fische/']){await p.goto(U+h);await w();ok(x+' '+h,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}}
+for(const x of [320,375]){await p.setViewportSize({width:x,height:800});for(const h of ['','nawi/','gewi/','gewi/erde-und-mensch/','gewi/erde-und-mensch/#profil','deutsch/','nawi/fische/']){await p.goto(U+h);await w();ok(x+' '+h,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}}
 await p.goto(U);await shot('mobil');
 }catch(e){ok('ABBRUCH '+e.message.slice(0,300),false);}
 console.log(bad?bad+' FEHLER':'alles ok');await b.close();srv.close();});

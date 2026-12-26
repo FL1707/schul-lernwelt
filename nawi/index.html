@@ -1404,7 +1404,7 @@ const DICT_HINT = "🎤 Tipp: Du kannst deine Antwort auch einsprechen – tippe
 // ================= Profile =================
 function renderProfiles(){
   stopSpeak();
-  app.innerHTML = `<header class="hero"><div class="hero-in"><div class="toprow"><a class="who" href="../">← Schul-Lernwelt</a><div class="pill">${FACH.name}</div></div><h1>Wer übt gerade?</h1><p>Jedes Kind hat seinen eigenen Fortschritt und seine eigenen Sterne.</p></div></header>
+  app.innerHTML = `<header class="hero"><div class="hero-in"><div class="toprow"><a class="who" href="../">← ${FACH.zurueck || "Schul-Lernwelt"}</a><div class="pill">${FACH.name}</div></div><h1>Wer übt gerade?</h1><p>Jedes Kind hat seinen eigenen Fortschritt und seine eigenen Sterne.</p></div></header>
   <main class="content"><div class="proflist" id="pl"></div>
   <div class="q"><div class="qtext">Neues Kind anlegen</div><div class="row addp"><input id="pname" type="text" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Vorname"><button class="btn" id="padd">Anlegen</button></div>
   <div class="fb bad hidden" id="pdoppelt">Diesen Namen gibt es hier schon.</div><div class="row" id="pandere"></div>
@@ -1719,7 +1719,7 @@ function renderHome(){
   app.innerHTML = `
   <header class="hero home">
     <div class="hero-in">
-      <div class="toprow"><a class="who" href="../">← Schul-Lernwelt</a><a class="who" href="#profil">👤 ${esc(curName())} · wechseln</a></div>
+      <div class="toprow"><a class="who" href="../">← ${FACH.zurueck || "Schul-Lernwelt"}</a><a class="who" href="#profil">👤 ${esc(curName())} · wechseln</a></div>
       <h1>${FACH.name}</h1><div class="topic">${TOPIC.emoji} Thema: ${esc(TOPIC.title)}</div>
       <p>Lerne, übe und teste dich in ${CHAPTERS.length} Kapiteln. Für jeden Test bekommst du bis zu drei Sterne.</p>
       <div class="total"><span>${got} von ${total} Sternen</span><div class="bar"><i style="width:${Math.round(got/total*100)}%"></i></div></div>
