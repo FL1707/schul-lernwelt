@@ -21,14 +21,12 @@ main{max-width:956px;margin:-36px auto 0;padding:0 18px 40px}
 .kind{border-top:1px solid #ebe8f2;padding-top:7px;margin-top:3px;font-size:15px}.kind b{display:flex;justify-content:space-between;gap:8px}
 .bar{height:9px;border-radius:9px;background:#ebe8f2;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--f);border-radius:9px}
 .los{margin-top:auto;padding-top:10px;font-weight:800;color:var(--f)}
-.konto{background:#fff;border-radius:20px;padding:18px 20px;margin-top:18px;box-shadow:0 6px 18px rgba(37,35,43,.08)}.konto h2{font-size:21px;margin-bottom:4px}
-.zeile{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;border-top:1px solid #ebe8f2;padding:9px 0}.zeile b{flex:1 1 120px}
 .klein{font-size:15px;color:#5f5a68;margin:6px 0 0}
 </style>
 </head>
 <body>
 <header class="hero"><div class="in"><div class="pill">Klasse 5</div><h1>Schul-Lernwelt</h1><p>Welches Fach möchtest du üben?</p></div></header>
-<main><div class="faecher" id="faecher"></div><section class="konto" id="konto"></section></main>
+<main><div class="faecher" id="faecher"></div></main>
 <script>/*KONTO*/</script>
 <script>
 // ================= FÄCHER AUF DER HAUPTSEITE =================
@@ -45,8 +43,6 @@ function zeige(){
       const fertig = Math.min(f.kapitel, Object.values(l[0].P).filter(p => p && typeof p === "object" && (p.testDone || p.stars)).length);
       return `<div class="kind"><b><span>👤 ${esc(n)}</span><span>${fertig} von ${f.kapitel}</span></b><div class="bar"><i style="width:${fertig / f.kapitel * 100}%"></i></div></div>`; }).join("");
     return `<a class="fach" href="${f.fach}/" style="--f:${f.farbe}"><span class="e">${f.emoji}</span><h2>${f.name}</h2><span class="t">${f.thema}</span>${kinder ? `<small class="klein">Abgeschlossene Kapitel</small>` + kinder : ""}<span class="los">Los geht’s →</span></a>`; }).join("");
-  document.getElementById("konto").innerHTML = `<h2>🪙 Credits für Pong</h2>` + (namen.length ? namen.map(n => `<div class="zeile"><b>👤 ${esc(n)}</b><span>${Konto.zahl(Konto.stand(n))} zum Spielen übrig</span><span>⭐ ${Konto.zahl(Konto.gesamt(n))} gesammelt</span></div>`).join("") : "")
-    + `<p class="klein">Jedes Kind hat ein eigenes Konto für alle Fächer. Wichtig: Schreib deinen Namen in jedem Fach gleich. Pong findest du in jedem Fach.</p>`;
 }
 zeige(); addEventListener("pageshow", zeige); addEventListener("storage", zeige);
 </script>

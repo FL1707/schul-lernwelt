@@ -10,7 +10,7 @@ await p.evaluate(()=>{const s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
  s('deutsch-profile-v1',{list:[{id:'d1',name:'Mia'},{id:'d2',name:'Ben'}],cur:'d1'});s('deutsch-maerchen-grammatik-v1:d1',{credits:.5,creditSumme:4.5,nomen:{ex:{},stars:3,testDone:true,testCredit:true,notes:{}}});s('deutsch-maerchen-grammatik-v1:d2',{credits:7,creditSumme:7});
  s('nawi-profile-v1',{list:[{id:'n1',name:'mia '}],cur:'n1'});s('nawi-voegel-v1:n1',{credits:.75,creditSumme:.75,koerperbau:{ex:{},stars:2,testDone:true,notes:{}}});
  s('gewi5-lernplattform-v1',{gewi:{ex:{g1:true},stars:3,notes:{}},himmel:{ex:{h1:true},stars:0,notes:{x:'Text'}}});});
-await p.goto(U);await w();const kt=await txt('#konto');ok('Mia einmal, 1¼ Credits, 5¼ gesammelt',/Mia\s+1¼ zum[\s\S]*5¼ ges/.test(kt)&&(kt.match(/mia/gi)||[]).length===1);ok('Ben eigenes Konto 7',/Ben\s+7 zum/.test(kt));await shot('start');
+await p.goto(U);await w();ok('Hauptseite ohne Credits',!/Credit|Pong/.test(await txt('main')));const kt=await p.evaluate(()=>[Konto.namen().length,Konto.stand('Mia'),Konto.gesamt('Mia'),Konto.stand('Ben')].join());ok('Konto: 2 Kinder, Mia 1¼ von 5¼, Ben 7',kt==='2,1.25,5.25,7');await shot('start');
 // Pong in NaWi mit Credits aus zwei Fächern
 await p.goto(U+'nawi/');await w();ok('NaWi zeigt 1¼',/1¼/.test(await txt('.pongkarte[href="#pong"]')));await p.goto(U+'nawi/#pong');await p.click('[data-stufe]');await w();
 const s=await p.evaluate(()=>[JSON.parse(localStorage['nawi-voegel-v1:n1']),JSON.parse(localStorage['deutsch-maerchen-grammatik-v1:d1']),JSON.parse(localStorage['deutsch-maerchen-grammatik-v1:d2'])]);
