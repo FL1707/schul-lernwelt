@@ -7,6 +7,7 @@ def safe(s): return s.replace('</script','<\\/script')
 # Skripte je Fach in dieser Reihenfolge; "extra.js" und "heldenbild.js" kommen in den Kern
 FAECHER={'deutsch':['diagrams','drills','maerchen','heft','klassenarbeit','fach','content'],
          'nawi':['fach','diagrams','content'],
+         'gewi':['fach','diagrams','content'],
          'gewi-erde':['fach','d3.min','geo','content']}
 # Zielordner, wenn er anders heißt als der Quellordner
 ZIEL={'gewi-erde':'gewi/erde-und-mensch'}
@@ -19,6 +20,5 @@ for fach,dateien in FAECHER.items():
     skripte=[lies(fach+'/'+d+'.js') for d in dateien]+[lies('kern/vorbereitung.js'),lies('kern/konto.js'),app]
     t=fuelle(lies('kern/template.html'),[('TITEL',w('titel')),('GRUND',w('grund')),('LINIE',w('linie')),('VERLAUF',w('verlauf')),('FARBE',w('farbe')),('SKRIPTE','\n'.join('<script>'+safe(s)+'</script>' for s in skripte))])
     z=ZIEL.get(fach,fach); os.makedirs(z,exist_ok=True); open(z+'/index.html','w',encoding='utf-8').write(t); print(fach,len(t))
-open('gewi/index.html','w',encoding='utf-8').write(lies('gewi-bald.html')) # bis die Steinzeit fertig ist
 t=fuelle(lies('start.html'),[('KONTO',safe(lies('kern/konto.js')))])
 open('index.html','w',encoding='utf-8').write(t); print('start',len(t))

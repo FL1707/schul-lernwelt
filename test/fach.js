@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const path=require('path');const [,,F,PAR
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:820,height:1100}})).newPage();p.setDefaultTimeout(6000);const errs=[],fail=globalThis.fehl=[];p.on('pageerror',e=>errs.push(e.message));
 const U='file://'+path.resolve(__dirname,'..',F,'index.html');const shot=(n,o)=>BILD?p.screenshot(Object.assign({path:path.join(BILD,F.replace(/\W/g,'-')+'_'+n+'.png')},o)):0;
 await p.goto(U);await p.addStyleTag({content:'.zielbox{display:none!important}'});await p.fill('#pname','Test');await p.click('#padd');await p.waitForTimeout(300);if(PART==='0'||PART==='x')await shot('home',{fullPage:true});
-const D=await p.evaluate(()=>JSON.parse(JSON.stringify({CHAPTERS,FINAL_EXAM,FACH})));const G=F.startsWith('gewi')?await p.evaluate(()=>({BERLIN_DIRS,DIR_NAMES})):null;const DIR={n:[0,-1],no:[1,-1],o:[1,0],so:[1,1],s:[0,1],sw:[-1,1],w:[-1,0],nw:[-1,-1]};
+const D=await p.evaluate(()=>JSON.parse(JSON.stringify({CHAPTERS,FINAL_EXAM,FACH})));const G=F==='gewi/erde-und-mensch'?await p.evaluate(()=>({BERLIN_DIRS,DIR_NAMES})):null;const DIR={n:[0,-1],no:[1,-1],o:[1,0],so:[1,1],s:[0,1],sw:[-1,1],w:[-1,0],nw:[-1,-1]};
 const chip=t=>p.evaluate(t=>[...document.querySelectorAll('.chips .chip')].find(x=>x.textContent===t).click(),t);
 const wege=(s,l)=>{let [x,y]=s;return l.map(([d,n])=>[x+=DIR[d][0]*n,y+=DIR[d][1]*n]);};
 const lk=e=>e.lines.join(' ').match(/\[[^\]]+\]/g).map(x=>x.slice(1,-1).split('|')[0]),pk=e=>e.lines.join(' ').match(/\{[^}]+\}/g).map(x=>x.slice(1,-1).split('|').findIndex(y=>y[0]==='*'));

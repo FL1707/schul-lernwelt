@@ -1017,7 +1017,8 @@ CHAPTERS.forEach(c => { const n = c.practice.filter(e => !e.extra).length, h = M
 const KONTO_FAECHER = [
   { fach:"deutsch", prof:"deutsch-profile-v1", prog:"deutsch-maerchen-grammatik-v1" },
   { fach:"nawi", prof:"nawi-profile-v1", prog:"nawi-voegel-v1" },
-  { fach:"gewi", prof:"gewi-profile-v1", prog:"gewi5-lernplattform-v1" } ];
+  { fach:"gewi", prof:"gewi-profile-v1", prog:"gewi5-lernplattform-v1" },
+  { fach:"gewi", prof:"gewi-profile-v1", prog:"gewi-steinzeit-v1" } ];
 const Konto = (() => {
   const lies = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(e) { return null; } };
   const gleich = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();

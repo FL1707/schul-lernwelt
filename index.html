@@ -33,7 +33,8 @@ main{max-width:956px;margin:-36px auto 0;padding:0 18px 40px}
 const KONTO_FAECHER = [
   { fach:"deutsch", prof:"deutsch-profile-v1", prog:"deutsch-maerchen-grammatik-v1" },
   { fach:"nawi", prof:"nawi-profile-v1", prog:"nawi-voegel-v1" },
-  { fach:"gewi", prof:"gewi-profile-v1", prog:"gewi5-lernplattform-v1" } ];
+  { fach:"gewi", prof:"gewi-profile-v1", prog:"gewi5-lernplattform-v1" },
+  { fach:"gewi", prof:"gewi-profile-v1", prog:"gewi-steinzeit-v1" } ];
 const Konto = (() => {
   const lies = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(e) { return null; } };
   const gleich = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -53,19 +54,19 @@ const Konto = (() => {
 </script>
 <script>
 // ================= FÄCHER AUF DER HAUPTSEITE =================
-// Neues Fach: hier eine Zeile ergänzen, dazu eine Zeile in kern/konto.js und den Ordner in build.py. kapitel = Zahl der Kapitel, 0 = Thema ist noch in Arbeit
+// Neues Fach: hier eine Zeile ergänzen, dazu eine Zeile in kern/konto.js und den Ordner in build.py. kapitel = Zahl der Kapitel, prog = Speicher-Schlüssel des aktuellen Themas (aus fach.js)
 const FAECHER = [
-  { fach:"deutsch", name:"Deutsch", thema:"Märchen und Grammatik", emoji:"📚", farbe:"#7b2d5b", kapitel:11 },
-  { fach:"nawi", name:"NaWi", thema:"Die Vögel", emoji:"🐦", farbe:"#137a8c", kapitel:4 },
-  { fach:"gewi", name:"Gewi", thema:"Die Steinzeit", emoji:"🪨", farbe:"#4a5fc0", kapitel:0 } ];
+  { fach:"deutsch", name:"Deutsch", thema:"Märchen und Grammatik", emoji:"📚", farbe:"#7b2d5b", kapitel:11, prog:"deutsch-maerchen-grammatik-v1" },
+  { fach:"nawi", name:"NaWi", thema:"Die Vögel", emoji:"🐦", farbe:"#137a8c", kapitel:4, prog:"nawi-voegel-v1" },
+  { fach:"gewi", name:"Gewi", thema:"Die Steinzeit", emoji:"🪨", farbe:"#a5522b", kapitel:10, prog:"gewi-steinzeit-v1" } ];
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 function zeige(){
   const namen = Konto.namen();
   document.getElementById("faecher").innerHTML = FAECHER.map(f => {
-    const kinder = !f.kapitel ? `<small class="klein">Neue Kapitel kommen bald.</small>` : namen.map(n => [n, Konto.staende(n).filter(s => s.fach === f.fach)]).filter(([, l]) => l.length).map(([n, l]) => {
+    const kinder = namen.map(n => [n, Konto.staende(n).filter(s => s.key.startsWith(f.prog + ":"))]).filter(([, l]) => l.length).map(([n, l]) => {
       const fertig = Math.min(f.kapitel, Object.values(l[0].P).filter(p => p && typeof p === "object" && (p.testDone || p.stars)).length);
       return `<div class="kind"><b><span>👤 ${esc(n)}</span><span>${fertig} von ${f.kapitel}</span></b><div class="bar"><i style="width:${fertig / f.kapitel * 100}%"></i></div></div>`; }).join("");
-    return `<a class="fach" href="${f.fach}/" style="--f:${f.farbe}"><span class="e">${f.emoji}</span><h2>${f.name}</h2><span class="t">${f.thema}</span>${!f.kapitel ? kinder : kinder ? `<small class="klein">Abgeschlossene Kapitel</small>` + kinder : ""}<span class="los">Los geht’s →</span></a>`; }).join("");
+    return `<a class="fach" href="${f.fach}/" style="--f:${f.farbe}"><span class="e">${f.emoji}</span><h2>${f.name}</h2><span class="t">${f.thema}</span>${kinder ? `<small class="klein">Abgeschlossene Kapitel</small>` + kinder : ""}<span class="los">Los geht’s →</span></a>`; }).join("");
 }
 zeige(); addEventListener("pageshow", zeige); addEventListener("storage", zeige);
 </script>

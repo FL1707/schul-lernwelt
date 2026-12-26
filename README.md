@@ -22,7 +22,7 @@ Ordner unter `quellcode/` anlegen und je eine Zeile in `build.py`, `quellcode/ke
 
 ## Tests
 
-`node test/fach.js <fach> <kapitel ab 0 oder x>` und `node test/konto.js` (braucht Playwright).
+`node test/fach.js <fach> <kapitel ab 0 oder x>` und `node test/konto.js`, `node test/inhalt.js` (braucht Playwright).
 
 ## Fremde Bestandteile
 
