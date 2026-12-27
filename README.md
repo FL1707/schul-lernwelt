@@ -27,3 +27,5 @@ Ordner unter `quellcode/` anlegen und je eine Zeile in `build.py`, `quellcode/ke
 ## Fremde Bestandteile
 
 Gewi nutzt [D3](https://d3js.org) (ISC-Lizenz) für die Weltkarten.
+
+**Übungen nachträglich ergänzen:** Mit `neu:true` kennzeichnen. Dann bleiben Kapitel, deren Test ein Kind schon gemacht hat, abgeschlossen.

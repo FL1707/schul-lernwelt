@@ -1,5 +1,5 @@
 // ================= INHALTE: Gewi – Die Steinzeit =================
-// Grundlage: 14 Infotexte „Steinzeit“ aus dem Unterricht. Alle Texte und Aufgaben hier sind selbst formuliert.
+// Grundlage: 14 Infotexte „Steinzeit“, Arbeitsblätter und Hefteintrag „Die Jagd“ aus dem Unterricht. Alle Texte und Aufgaben hier sind selbst formuliert.
 // mc(Frage, richtige Antwort, falsche …) · open(Frage, Stichwortgruppen, Musterlösung) · liste(Frage, Anzahl, Stichwörter, Musterlösung)
 const TOPIC = { title:"Die Steinzeit", emoji:"🪨", key:"steinzeit" };
 const mc = (q, ...opts) => ({ t:"mc", q, opts, a:0 });
@@ -35,6 +35,7 @@ const CHAPTERS = [
       mc("Welche Entdeckung beendete die Steinzeit?","Die Bronze","Das Feuer","Das Rad aus Stein","Das Papier"),
       open("Welcher Beruf war in der Bronzezeit hoch angesehen?", [["bronzegiess","giesser"]], "Der Beruf des Bronzegießers.") ]},
     { type:"gap", id:"z5", title:"Lückentext: Überblick", prompt:"Ergänze die Lücken.", lines:["Der älteste Abschnitt der Steinzeit heißt [Altsteinzeit].","Das wichtigste Werkzeug war dort der [Faustkeil].","In der Jungsteinzeit bauten die Menschen [Häuser|Haeuser] und wurden sesshaft.","Auf die Jungsteinzeit folgte die [Bronzezeit]."] },
+    { type:"pick", id:"z7", neu:true, title:"Richtig oder falsch? Finde das Lösungswort", prompt:"Stimmt die Aussage? Tippe richtig oder falsch an. Die Buchstaben deiner richtigen Antworten ergeben von oben nach unten ein Werkzeug.", lines:["Die meisten Werkzeuge der Steinzeit waren aus Stein. {*richtig: F|falsch: M}","Die Menschen der Altsteinzeit zogen als Jäger und Sammler umher. {*richtig: A|falsch: O}","Man teilt die Steinzeit in fünf Abschnitte ein. {richtig: I|*falsch: U}","Die Altsteinzeit war der längste Abschnitt. {*richtig: S|falsch: R}","In der Mittelsteinzeit benutzte niemand mehr Feuerstein. {richtig: N|*falsch: T}","Mikrolithen sind riesige Steinblöcke. {richtig: E|*falsch: K}","In der Jungsteinzeit hielten die Menschen Vieh. {*richtig: E|falsch: A}","Erst in der Jungsteinzeit zogen die Menschen in Höhleneingänge. {richtig: L|*falsch: I}","Mit der Entdeckung der Bronze ging die Steinzeit zu Ende. {*richtig: L|falsch: G}"] },
     { type:"write", id:"z6", extra:true, title:"Die Steinzeit in vier Sätzen", prompt:"Erkläre einem jüngeren Kind, was die Steinzeit war und in welche Abschnitte man sie einteilt.", keywords:["Millionen Jahre","Stein","Altsteinzeit","Mittelsteinzeit","Jungsteinzeit","Bronze"], muster:"Die Steinzeit begann vor rund 2,6 Millionen Jahren. Die Menschen machten ihre Werkzeuge vor allem aus Stein. Man teilt sie in Altsteinzeit, Mittelsteinzeit und Jungsteinzeit ein. Sie endete, als die Menschen Bronze entdeckten." }],
   cards:[["Steinzeit","Zeit von vor rund 2,6 Millionen Jahren bis etwa 2000 v. Chr., in der Werkzeuge vor allem aus Stein waren"],["Altsteinzeit","2 500 000 bis 9 500 v. Chr.: Faustkeil, Feuer, Jäger und Sammler"],["Mittelsteinzeit","9 500 bis 5 500 v. Chr.: Mikrolithen, Harpune, Pfeil und Bogen"],["Jungsteinzeit","5 500 bis 2 200 v. Chr.: Häuser, Ackerbau, Viehzucht, Töpfern"],["Bronzezeit","2 200 bis 800 v. Chr.: Metall ersetzt den Stein."],["Mikrolithen","Kleine Steinspitzen (griechisch: mikros = klein, lithos = Stein)"],["Bronzegießer","Angesehener Beruf in der Bronzezeit"],["Handelsstraßen","Wege für den Handel, die in der Bronzezeit entstanden"]],
   test:[
@@ -51,14 +52,14 @@ const CHAPTERS = [
 // ================================================================ 2
 { id:"wiege", emoji:"🌍", color:"#c98a1b", title:"Die Wiege der Menschheit", short:"Afrika, aufrechter Gang und Lucy",
   learn: wichtig(["Unsere Vorfahren stammen aus <b>Afrika</b>.","Sie lebten zuerst auf <b>Bäumen</b> im Regenwald. Als sich das <b>Klima</b> änderte, kamen sie in die <b>Savanne</b>.","Durch den <b>aufrechten Gang</b> konnten sie über das hohe Gras schauen.","<b>Lucy</b> ist ein rund <b>3 Millionen Jahre</b> altes Skelett aus Äthiopien."])
-  + `<h3>Vom Baum in die Savanne</h3><p>In Afrika wurden sehr alte Schädel gefunden, zum Beispiel im heutigen Tschad. Forscherinnen und Forscher schließen daraus: Menschen und Affen hatten <b>gemeinsame Vorfahren</b>.</p>
+  + `<h3>Vom Baum in die Savanne</h3><p>In Afrika wurden sehr alte Schädel gefunden, zum Beispiel im heutigen Tschad in Zentralafrika. Dort lebten Vorfahren schon vor rund <b>7 bis 8 Millionen Jahren</b>. Forscherinnen und Forscher schließen daraus: Menschen und Affen hatten <b>gemeinsame Vorfahren</b>.</p>
   <p>Das Klima wurde kühler und der Regenwald schrumpfte. Unsere Vorfahren mussten die Bäume verlassen. In der <b>Savanne</b> wuchs hohes Gras. Wer dort klein ist und auf vier Beinen läuft, sieht wenig und wird leicht zur <b>Beute</b>.</p>
   <h3>Der aufrechte Gang</h3><div class="box def">Wer auf <b>zwei Beinen</b> geht, sieht Raubtiere früher und findet Nahrung leichter. Außerdem sind die <b>Hände frei</b>.</div>
   <h3>Lucy</h3><p><b>1974</b> entdeckten Forscher in <b>Äthiopien</b> ein weibliches Skelett. Am <b>Beckenknochen</b> erkannten sie, dass Lucy aufrecht ging. Sie ist eines der bekanntesten Skelette der Welt.</p>
   <h3>Das Gehirn wird größer</h3><p>Über Millionen Jahre wuchs das <b>Gehirn</b>. Die Vorfahren lernten immer mehr und bauten Werkzeuge. <b>Homo</b> heißt „Mensch“. Wir selbst heißen <b>Homo sapiens</b>, der „wissende Mensch“. Afrika verließen die Menschen erst vor rund <b>100 000 Jahren</b>.</p>
   <div class="box tip">💡 „Wiege“ meint hier: der Ort, an dem alles begann.</div>`,
   practice:[
-    { type:"order", id:"w1", title:"Vom Baum zum Menschen", prompt:"Bringe die Ereignisse in die richtige Reihenfolge.", items:["Leben auf Bäumen im Regenwald","Das Klima wird kühler","Leben in der Savanne","Aufrechter Gang auf zwei Beinen","Das Gehirn wird immer größer","Menschen verlassen Afrika"] },
+    { type:"order", id:"w1", title:"Vom Baum zum Menschen", prompt:"Bringe die Ereignisse in die richtige Reihenfolge.", items:["Leben auf Bäumen im Regenwald","Das Klima ändert sich","Leben in der Savanne","Aufrechter Gang auf zwei Beinen","Lucy lebt in Äthiopien","Das Gehirn wird immer größer","Menschen verlassen Afrika"] },
     { type:"pick", id:"w2", title:"Tippe das richtige Wort an", prompt:"Nur ein Wort passt.", lines:["Unsere Vorfahren stammen aus {Europa|*Afrika|Asien}.","Zuerst lebten sie auf {*Bäumen|Bergen} im Regenwald.","Später lebten sie in der {Wüste|*Savanne} mit hohem Gras.","Durch den aufrechten Gang konnten sie {*über das Gras schauen|schneller schwimmen}.","„Homo“ bedeutet {*Mensch|Affe}."] },
     { type:"quiz", id:"w3", title:"Fragen zur Wiege der Menschheit", questions:[
       open("Von welchem Kontinent stammen unsere Vorfahren?", [["afrika"]], "Aus Afrika."),
@@ -87,8 +88,14 @@ const CHAPTERS = [
   learn: wichtig(["Fachbegriff: <b>Paläolithikum</b>. Es ist der <b>längste</b> Abschnitt, rund 2,5 Millionen Jahre.","Der <b>Faustkeil</b> ist das älteste bekannte Werkzeug. Er ist aus <b>Silex</b> (Feuerstein).","Das <b>Feuer</b> gab Wärme, Licht, Schutz und gekochtes Essen.","Die Menschen waren <b>Jäger und Sammler</b> und zogen als <b>Nomaden</b> umher."])
   + `<h3>Der Faustkeil</h3><p>Silex ist sehr hart. Die Menschen schlugen Stücke davon ab, bis scharfe Kanten entstanden. Mit großen Faustkeilen konnten sie <b>graben</b> und <b>Holz bearbeiten</b>. Kleine, scharfe benutzten sie wie ein <b>Messer</b> oder zum <b>Abschaben</b> von Fett.</p>
   <h3>Das Feuer</h3><div class="cards"><div class="box def">🍖 <b>Kochen und Braten:</b> Das Essen ist leichter zu verdauen.</div><div class="box def">🌡️ <b>Wärme:</b> Die Menschen sind vor Kälte geschützt.</div><div class="box def">🐅 <b>Schutz:</b> Helles Licht schreckt Raubtiere ab.</div><div class="box def">🛠️ <b>Handwerk:</b> Speerspitzen werden hart, aus Birkenpech wird Leim.</div></div>
+  <p>Das <b>Lagerfeuer</b> durfte nie ausgehen. Deshalb passte immer jemand darauf auf und legte Holz nach.</p>
   <p>Zuerst kannten die Menschen Feuer nur von <b>Blitzen</b> und <b>Buschbränden</b>. Vermutlich trugen sie <b>Glut</b> von Ort zu Ort. Ab etwa 700 000 v. Chr. konnten sie Feuer durch <b>Reibung</b> selbst machen.</p>
-  <h3>So lebten die Menschen</h3><p>Sie zogen ihrer Beute hinterher. Menschen ohne festen Wohnort heißen <b>Nomaden</b>. Sie wohnten in <b>Höhleneingängen</b> oder <b>Zelten aus Tierhäuten</b> und trugen <b>Felle</b>. Sie aßen Fleisch, Beeren, Früchte und Wurzeln.</p>`,
+  <h3>So lebten die Menschen</h3><p>Sie zogen ihrer Beute hinterher. Menschen ohne festen Wohnort heißen <b>Nomaden</b>. Sie wohnten in <b>Höhleneingängen</b> oder <b>Zelten aus Tierhäuten</b> und trugen <b>Felle</b>. Sie aßen Fleisch, Beeren, Früchte und Wurzeln.</p>
+  <h3>Die Mammutjagd</h3><p>Ein Mammut lieferte sehr viel Fleisch. Es reichte einer Gruppe für lange Zeit, <b>bis zu etwa einem Jahr</b>. Aber die Jagd war schwer und gefährlich:</p>
+  <ol><li>Die Jäger brachen <b>früh</b> auf und verfolgten das Tier oft <b>tagelang oder sogar wochenlang</b>.</li><li>Sie jagten in <b>kleinen Gruppen</b> von etwa sieben Leuten.</li><li>Mit <b>Fackeln</b> und Lärm trieben sie das Mammut in eine bestimmte Richtung, bis es nicht mehr ausweichen konnte.</li><li>Dann erlegten sie es mit <b>Wurfspeeren</b> und zerlegten es mit dem <b>Faustkeil</b>.</li></ol>
+  <div class="box def">🔥 <b>So baute man eine Fackel:</b> Ein Ast wurde oben mit <b>Tierhaut</b> umwickelt und mit <b>Fett</b> eingerieben.</div>
+  <div class="box def">🌳 <b>So trug man Glut:</b> in einem Behälter aus <b>Birkenrinde</b>. Außen wurde er mit <b>Schnee</b> feucht gehalten, damit er nicht verbrannte.</div>
+  <p>Im Winter gab es auch <b>Fisch</b>: Mit spitzen Knochen schlugen die Menschen Löcher in das Eis zugefrorener Seen.</p>`,
   practice:[
     { type:"sort", id:"a1", title:"Faustkeil oder Feuer?", prompt:"Wobei half was?", cats:[["k","🪨 Faustkeil"],["f","🔥 Feuer"]], items:[["graben","k"],["Fleisch schneiden","k"],["Fett von Häuten abschaben","k"],["Löcher in Holz schlagen","k"],["Fleisch braten","f"],["Raubtiere abschrecken","f"],["die Wohnstätte wärmen","f"],["Speerspitzen härten","f"]] },
     { type:"quiz", id:"a2", title:"Fragen zur Altsteinzeit", questions:[
@@ -101,8 +108,17 @@ const CHAPTERS = [
       mc("Wo wohnten die Menschen der Altsteinzeit?","In Höhleneingängen und Zelten aus Tierhäuten","In Langhäusern","In Burgen","In Steinhäusern mit Dach") ]},
     { type:"pick", id:"a3", title:"Tippe das richtige Wort an", prompt:"Nur ein Wort passt.", lines:["Die Altsteinzeit ist der {kürzeste|*längste} Abschnitt der Steinzeit.","Ihr Fachbegriff ist {*Paläolithikum|Neolithikum}.","Gekochtes Essen ist {*leichter|schwerer} zu verdauen.","Aus {*Birkenpech|Bronze} stellten die Menschen Leim her.","Bevor sie Feuer machen konnten, trugen sie {Asche|*Glut} von Ort zu Ort."] },
     { type:"gap", id:"a4", title:"Lückentext: Leben in der Altsteinzeit", prompt:"Ergänze die Lücken.", lines:["Die Menschen lebten als [Jäger|Jaeger] und [Sammler].","Gegen die Kälte trugen sie [Felle|Fell].","Ihr wichtigstes Werkzeug war der [Faustkeil].","Licht und Wärme gab ihnen das [Feuer]."] },
+    { type:"order", id:"a6", neu:true, title:"Die Mammutjagd", prompt:"Bringe die Jagd in die richtige Reihenfolge.", items:["Früh am Morgen aufbrechen","Das Mammut lange verfolgen","Es mit Fackeln in die Enge treiben","Es mit Wurfspeeren erlegen","Es mit dem Faustkeil zerlegen","Das Fleisch zum Lager tragen"] },
+    { type:"quiz", id:"a7", neu:true, title:"Fragen zur Mammutjagd", questions:[
+      open("Warum lohnte sich die gefährliche Mammutjagd?", [["fleisch","essen","nahrung","jahr","lange zeit","satt"]], "Weil ein Mammut Fleisch für sehr lange Zeit lieferte."),
+      mc("Wie viele Jäger gehörten ungefähr zu einer Jagdgruppe?","Etwa sieben","Nur einer","Etwa hundert","Etwa tausend"),
+      open("Wozu brauchten die Jäger Fackeln?", [["treib","trieb","richtung","enge","erschreck","angst"]], "Um das Mammut in eine bestimmte Richtung zu treiben."),
+      mc("Woraus bestand eine Fackel?","Aus einem Ast mit Tierhaut und Fett","Aus Wachs und Docht","Aus einem Knochen mit Lehm","Aus Feuerstein und Gras"),
+      open("Worin trugen die Menschen die Glut?", [["birke","rinde"]], "In einem Behälter aus Birkenrinde."),
+      mc("Warum wurde der Glutbehälter außen mit Schnee befeuchtet?","Damit er nicht verbrannte","Damit die Glut ausging","Damit er schwerer wurde","Damit er schöner aussah"),
+      open("Wie kamen die Menschen im Winter an Fische?", [["loch","loech","eis"]], "Sie schlugen mit spitzen Knochen Löcher ins Eis.") ]},
     { type:"write", id:"a5", title:"Das Feuer verändert alles", prompt:"Erkläre, warum das Feuer für die Menschen so wichtig war.", keywords:["Wärme","kochen","verdauen","Raubtiere","Licht","Speerspitzen"], muster:"Das Feuer gab den Menschen Wärme und Licht. Sie konnten Nahrung kochen und braten, das war leichter zu verdauen. Raubtiere hatten Angst vor dem hellen Feuer. Außerdem härteten sie im Feuer ihre Speerspitzen." }],
-  cards:[["Paläolithikum","Fachbegriff für Altsteinzeit"],["Faustkeil","Ältestes bekanntes Werkzeug, aus Silex geschlagen"],["Silex","Sehr hartes Gestein, auch Feuerstein genannt"],["Nomaden","Menschen ohne festen Wohnort, die umherziehen"],["Jäger und Sammler","Sie leben von der Jagd und von gesammelten Pflanzen."],["Vorteile des Feuers","Wärme, Licht, Schutz, Kochen, Werkzeuge härten"],["Birkenpech","Daraus stellten die Menschen Leim her."],["Glut","Damit trugen die Menschen das Feuer vermutlich von Ort zu Ort."]],
+  cards:[["Paläolithikum","Fachbegriff für Altsteinzeit"],["Faustkeil","Ältestes bekanntes Werkzeug, aus Silex geschlagen"],["Silex","Sehr hartes Gestein, auch Feuerstein genannt"],["Nomaden","Menschen ohne festen Wohnort, die umherziehen"],["Jäger und Sammler","Sie leben von der Jagd und von gesammelten Pflanzen."],["Vorteile des Feuers","Wärme, Licht, Schutz, Kochen, Werkzeuge härten"],["Birkenpech","Daraus stellten die Menschen Leim her."],["Glut","Damit trugen die Menschen das Feuer von Ort zu Ort, in einem Behälter aus Birkenrinde."],["Fackel","Ast, oben mit Tierhaut umwickelt und mit Fett eingerieben"],["Mammutjagd","Kleine Gruppen verfolgten das Tier lange und trieben es mit Fackeln in die Enge."]],
   test:[
     mc("Wie heißt die Altsteinzeit mit Fachbegriff?","Paläolithikum","Mesolithikum","Neolithikum","Mikrolithikum"),
     open("Welches Werkzeug ist typisch für die Altsteinzeit?", [["faustkeil"]], "Der Faustkeil."),
@@ -113,7 +129,7 @@ const CHAPTERS = [
     mc("Was sind Nomaden?","Menschen, die ohne festen Wohnort umherziehen","Menschen, die Häuser bauen","Menschen, die Getreide anbauen","Menschen, die auf Bäumen leben"),
     liste("Was aßen die Menschen der Altsteinzeit? Nenne zwei Dinge.", 2, ["fleisch","beere","fruecht","wurzel","fisch","pilz","eier","nuess"], "Fleisch, Beeren, Früchte und Wurzeln."),
     mc("Wie lange dauerte die Altsteinzeit ungefähr?","2,5 Millionen Jahre","2 500 Jahre","25 000 Jahre","250 Jahre"),
-    mc("Woraus waren die Zelte?","Aus Tierhäuten","Aus Leinen","Aus Stein","Aus Papier") ] },
+    mc("Womit trieben die Jäger ein Mammut in die Enge?","Mit Fackeln","Mit Pferden","Mit Netzen","Mit Booten") ] },
 // ================================================================ 4
 { id:"mittelsteinzeit", emoji:"🏹", color:"#2f8f63", title:"Die Mittelsteinzeit", short:"Wärmeres Klima, Wälder und neue Jagdwaffen",
   learn: wichtig(["Fachbegriff: <b>Mesolithikum</b>.","Es wurde <b>wärmer</b>: Gletscher schmolzen, <b>Wälder</b> wuchsen, das <b>Mammut</b> starb aus.","Die Menschen jagten mit <b>Harpunen</b>, <b>Pfeil und Bogen</b> und <b>Fallgruben</b>.","<b>Feuerstein</b> war das wichtigste Material. Kleine Spitzen daraus heißen <b>Mikrolithen</b>.","Die Menschen blieben oft <b>mehrere Monate</b> an einem Ort, am liebsten am Wasser."])
@@ -181,19 +197,23 @@ const CHAPTERS = [
     mc("Woraus wurden Fischernetze gemacht?","Aus Bast","Aus Bronze","Aus Stein","Aus Ton") ] },
 // ================================================================ 6
 { id:"familie", emoji:"👨‍👩‍👧", color:"#7a4fb5", title:"Familie, Jagen und Sammeln", short:"Kinder, Sippe, Jagdwaffen und Nomaden",
-  learn: wichtig(["Die Menschen lebten zusammen in einer <b>Sippe</b>. Jedes Mitglied hatte seine <b>Aufgabe</b>.","Es gab keine <b>Schule</b>. Kinder lernten von den <b>Erwachsenen</b>.","Die ersten Jagdwaffen waren <b>Keulen</b> und <b>Speere</b>, später kamen <b>Pfeil und Bogen</b>.","Von einem erlegten Tier wurde <b>alles</b> verwertet."])
-  + `<h3>Kinder in der Steinzeit</h3><p>Der Tag richtete sich nach dem <b>Sonnenlicht</b>. Kinder halfen früh mit: Sie sammelten Kräuter, Beeren, Pilze, Eier und Insekten und gruben nach Wurzeln. Sie lernten Spuren lesen, Feuer machen, Werkzeuge bauen und Kleidung nähen.</p><p>Sie spielten aber auch! Gefunden wurden <b>Murmeln aus Quarz</b> und kleine <b>Knochenflöten</b>.</p>
+  learn: wichtig(["Die Menschen lebten zusammen in einer <b>Sippe</b>. Jedes Mitglied hatte seine <b>Aufgabe</b>. Eine solche Gruppe nennt man auch <b>Horde</b>.","Es gab keine <b>Schule</b>. Kinder lernten von den <b>Erwachsenen</b>.","Die ersten Jagdwaffen waren <b>Keulen</b> und <b>Speere</b>, später kamen <b>Pfeil und Bogen</b>.","Von einem erlegten Tier wurde <b>alles</b> verwertet."])
+  + `<h3>Kinder in der Steinzeit</h3><p>Der Tag richtete sich nach dem <b>Sonnenlicht</b>. Kinder halfen früh mit: Sie sammelten Kräuter, Beeren, Pilze, Eier und Insekten und gruben nach Wurzeln. Sie lernten Spuren lesen, Feuer machen, Werkzeuge bauen und Kleidung nähen. Beim Sammeln war Wissen wichtig: Manche Pilze und Beeren sind <b>giftig</b>!</p><p>Auch die Jagd wurde geübt: Kinder lernten den Umgang mit dem Speer und jagten zuerst <b>kleine Tiere</b> wie Hasen.</p><p>Sie spielten aber auch! Gefunden wurden <b>Murmeln aus Quarz</b> und kleine <b>Knochenflöten</b>.</p>
   <h3>Wer ging jagen?</h3><p>Lange dachte man: Männer jagen, Frauen sammeln. Heute gibt es Funde, die zeigen: <b>Auch Frauen waren Jägerinnen.</b></p>
   <h3>Die Jagd</h3><p>Mit <b>Pfeil und Bogen</b> musste man gefährlichen Tieren nicht mehr so nahe kommen. Fische fing man mit <b>Harpunen</b> und <b>Netzen</b>.</p>
-  <div class="scroll"><table class="tbl"><tr><th>Teil des Tieres</th><th>Verwendung</th></tr><tr><td>Fleisch</td><td>braten, kochen oder trocknen</td></tr><tr><td>Felle und Häute</td><td>Kleidung und Zelte</td></tr><tr><td>Sehnen</td><td>fester Faden zum Nähen</td></tr><tr><td>Knochen</td><td>Werkzeuge und Hütten</td></tr></table></div>
-  <h3>Nomaden und Rentierjäger</h3><p>In Europa folgten <b>Rentierjäger</b> den Tieren nach Norden. Ihre Hütten waren aus Mammutknochen und Fellen. <b>Nomaden</b> gibt es noch heute, zum Beispiel in <b>Wüstengebieten</b>. Sie ziehen mit ihren <b>Viehherden</b> zu Wasser und Gras.</p>`,
+  <h3>Eine Jagdbeute wird verarbeitet: das Rentier</h3><div class="dg" data-d="rentier"></div>
+  <div class="scroll"><table class="tbl"><tr><th>Teil des Tieres</th><th>Das wurde daraus</th></tr><tr><td>Fleisch</td><td>Nahrung</td></tr><tr><td>Fell und Haut</td><td>Zelte, Kleider, Schuhe</td></tr><tr><td>Sehnen</td><td>Schnüre, Nähgarn</td></tr><tr><td>Knochen</td><td>Dolche, Angelhaken, Kämme</td></tr><tr><td>Schulterblatt</td><td>Schaufel</td></tr><tr><td>Geweih</td><td>Speerspitzen, Harpunen</td></tr><tr><td>Magen</td><td>Behälter</td></tr></table></div>
+  <h3>Nomaden und Rentierjäger</h3><p>Am Ende der letzten Eiszeit zogen sich die Gletscher aus Mitteleuropa nach <b>Skandinavien</b> zurück. Menschen wanderten in die frei gewordenen Gebiete ein. Weil sie vor allem von Rentieren lebten, heißt diese Zeit auch <b>Zeitalter des Rentiers</b>. Die <b>Rentierjäger</b> folgten den Tieren nach Norden. Ihre Hütten waren aus Mammutknochen und Fellen. <b>Nomaden</b> gibt es noch heute, zum Beispiel in <b>Wüstengebieten</b>. Sie ziehen mit ihren <b>Viehherden</b> zu Wasser und Gras.</p>`,
   practice:[
-    { type:"sort", id:"f1", title:"Alles wird verwertet", prompt:"Wofür nutzten die Menschen welchen Teil des Tieres?", cats:[["e","🍖 Essen"],["k","🧥 Kleidung und Zelte"],["n","🪡 Nähfaden"],["w","🛠️ Werkzeuge"]], items:[["Fleisch","e"],["Fell","k"],["Haut","k"],["Sehnen","n"],["Knochen","w"],["Geweih","w"]] },
+    { type:"sort", id:"f1", title:"Das Rentier wird verwertet", prompt:"Aus welchem Teil des Rentiers wurde das hergestellt?", cats:[["f","Fell und Haut"],["k","Knochen"],["g","Geweih"],["s","Sehnen"],["m","Magen"],["b","Schulterblatt"]], items:[["Zelte","f"],["Kleider","f"],["Schuhe","f"],["Dolch","k"],["Angelhaken","k"],["Kämme","k"],["Speerspitzen","g"],["Harpunen","g"],["Schnüre","s"],["Nähgarn","s"],["Behälter","m"],["Schaufel","b"]] },
+    { type:"label", id:"f6", neu:true, title:"Die Teile des Rentiers", diagram:"rentier" },
     { type:"quiz", id:"f2", title:"Fragen zu Kindern und Familie", questions:[
       open("Von wem lernten die Kinder in der Steinzeit?", [["eltern","erwachsen","sippe","vater","mutter"]], "Von ihren Eltern und anderen Erwachsenen der Sippe."),
       liste("Was sammelten die Kinder? Nenne zwei Dinge.", 2, ["kraeut","beere","pilz","fruecht","pflanze","eier","insekt","wurzel","knolle"], "Zum Beispiel Beeren, Pilze, Kräuter, Eier und Insekten."),
       mc("Wonach richtete sich der Tagesablauf?","Nach dem Sonnenlicht","Nach der Uhr","Nach der Schule","Nach dem Mond"),
       open("Womit spielten Kinder in der Steinzeit wahrscheinlich?", [["murmel","floet"]], "Mit Murmeln aus Quarz und mit Knochenflöten."),
+      open("Warum mussten sich Sammlerinnen und Sammler gut auskennen?", [["gift","essbar"]], "Weil manche Pflanzen, Beeren und Pilze giftig sind."),
+      mc("Wie bereiteten sich Kinder auf die Jagd nach großen Tieren vor?","Sie jagten zuerst kleine Tiere wie Hasen","Sie lasen Bücher darüber","Sie jagten gleich ein Mammut","Sie zähmten Bären"),
       mc("Was ist eine Sippe?","Eine Gemeinschaft, die zusammen lebt","Ein Steinwerkzeug","Eine Suppe","Ein Jagdtier"),
       mc("Was weiß man heute über Frauen in der Steinzeit?","Es gab auch Jägerinnen","Sie durften nicht arbeiten","Sie lebten allein","Sie gingen zur Schule") ]},
     { type:"quiz", id:"f3", title:"Fragen zur Jagd", questions:[
@@ -204,11 +224,12 @@ const CHAPTERS = [
       mc("Welchen Tieren folgten Jäger in Europa nach Norden?","Den Rentieren","Den Schafen","Den Löwen","Den Dinosauriern"),
       open("Wo leben heute noch Nomaden?", [["wueste"]], "Zum Beispiel in Wüstengebieten.") ]},
     { type:"pick", id:"f4", title:"Damals und heute", prompt:"Tippe das richtige Wort an.", lines:["Steinzeitkinder hatten {mehr|*weniger} Freizeit als Kinder heute.","Heutige Nomaden ziehen mit ihren {*Viehherden|Mammuts} zu Wasser und Gras.","Mit Beginn der {Altsteinzeit|*Jungsteinzeit} endete das Leben als Jäger und Sammler.","Die Felle nutzten die Menschen für Kleidung und {*Zelte|Töpfe}."] },
+    { type:"spur", id:"f7", neu:true, title:"Lesespur: Runa packt für die Reise", spur:"runa" },
     { type:"write", id:"f5", title:"Ein Tag als Steinzeitkind", prompt:"Schreibe in der Ich-Form, wie dein Tag in der Steinzeit aussieht.", keywords:["Sonne","Beeren","Wurzeln","Feuer","Spuren","Sippe"], muster:"Ich wache auf, wenn die Sonne aufgeht. Mit meiner Schwester sammle ich Beeren und grabe nach Wurzeln. Mein Vater zeigt mir Spuren von Tieren. Am Abend sitzt die ganze Sippe am Feuer und ich spiele auf meiner Knochenflöte." }],
-  cards:[["Sippe","Gemeinschaft von Familien, die zusammen leben"],["Lernen in der Steinzeit","Ohne Schule: Kinder lernten von den Erwachsenen."],["Aufgaben der Kinder","Beeren, Pilze, Eier und Insekten sammeln, Wurzeln ausgraben"],["Spielzeug","Murmeln aus Quarz und kleine Knochenflöten"],["Erste Jagdwaffen","Keulen und Speere"],["Vorteil von Pfeil und Bogen","Man bleibt weiter vom gefährlichen Tier entfernt."],["Sehnen","Fester Faden zum Nähen"],["Rentierjäger","Jäger in Europa, die den Rentieren nach Norden folgten"]],
+  cards:[["Sippe oder Horde","Gemeinschaft, die zusammen lebt und in der alle mithelfen"],["Lernen in der Steinzeit","Ohne Schule: Kinder lernten von den Erwachsenen."],["Aufgaben der Kinder","Beeren, Pilze, Eier und Insekten sammeln, Wurzeln ausgraben"],["Spielzeug","Murmeln aus Quarz und kleine Knochenflöten"],["Erste Jagdwaffen","Keulen und Speere"],["Vorteil von Pfeil und Bogen","Man bleibt weiter vom gefährlichen Tier entfernt."],["Sehnen","Fester Faden zum Nähen"],["Zeitalter des Rentiers","Zeit am Ende der letzten Eiszeit, in der die Menschen vor allem von Rentieren lebten"],["Geweih","Daraus wurden Speerspitzen und Harpunen."],["Schulterblatt","Daraus wurde eine Schaufel."]],
   test:[
     mc("Gab es in der Steinzeit eine Schule?","Nein, Kinder lernten von den Erwachsenen","Ja, in jeder Höhle","Ja, aber nur für Jäger","Ja, im Langhaus"),
-    open("Wie nennt man die Gemeinschaft, in der die Menschen lebten?", [["sippe"]], "Sippe."),
+    open("Wie nennt man die Gemeinschaft, in der die Menschen lebten?", [["sippe","horde"]], "Sippe oder Horde."),
     mc("Welches Spielzeug haben Forscher gefunden?","Murmeln aus Quarz","Puppen aus Plastik","Bälle aus Gummi","Würfel aus Glas"),
     open("Nenne eine der ersten Jagdwaffen.", [["keule","speer"]], "Die Keule oder der Speer."),
     mc("Wozu dienten Sehnen?","Als Faden zum Nähen","Als Nahrung","Als Brennholz","Als Farbe"),
@@ -216,7 +237,7 @@ const CHAPTERS = [
     mc("Wer ging auf die Jagd?","Männer und auch Frauen","Nur Kinder","Nur alte Menschen","Niemand"),
     open("Womit fing man Fische? Nenne ein Beispiel.", [["harpune","netz","angel"]], "Mit Harpunen oder Netzen."),
     mc("Wem folgen heutige Nomaden?","Dem Wasser und dem Gras für ihre Herden","Den Mammuts","Den Vögeln","Den Fischen"),
-    mc("Warum endeten viele Arbeiten am Abend?","Das Licht des Feuers war nicht hell genug","Es war verboten","Es gab Fernsehen","Das Feuer war zu heiß") ] },
+    mc("Was wurde aus dem Geweih des Rentiers hergestellt?","Speerspitzen und Harpunen","Zelte und Schuhe","Schnüre und Nähgarn","Suppe") ] },
 // ================================================================ 7
 { id:"wohnen", emoji:"🛖", color:"#a65f2b", title:"Wohnen und Kleidung", short:"Zelte, Langhäuser, Felle und Leinen",
   learn: wichtig(["Die Menschen lebten <b>nicht dauerhaft in Höhlen</b>. Sie nutzten nur die <b>Eingänge</b>, denn innen ist es kalt und dunkel.","Sie bauten <b>Hütten</b> aus Ästen, in der Eiszeit <b>Zelte aus Mammutknochen</b> und Fellen.","In der Jungsteinzeit entstanden <b>Langhäuser</b>.","Kleidung war zuerst aus <b>Fell</b>, später aus <b>Leder, Leinen und Wolle</b>."])
@@ -298,10 +319,10 @@ const CHAPTERS = [
 { id:"kunst", emoji:"🎨", color:"#b8385f", title:"Werkzeuge und Kunst", short:"Steinbeil, Höhlenmalerei, Schmuck und Flöten",
   learn: wichtig(["Aus Stein, Holz, Knochen, Elfenbein und Geweih entstanden <b>Werkzeuge</b>.","Ein <b>Griff aus Holz</b> machte die Schläge kräftiger, zum Beispiel beim <b>Steinbeil</b>.","<b>Höhlenmalereien</b> sind rund <b>30 000 Jahre</b> alt und zeigen oft Tiere und Jagdszenen.","Die Menschen machten auch <b>Schmuck, Figuren und Musik</b>."])
   + `<h3>Werkzeuge und Waffen</h3><div class="dg" data-d="werkzeuge"></div>
-  <p>Zuerst schlugen die Menschen von Steinen Stücke ab, bis eine <b>scharfe Kante</b> entstand. Später gab es <b>Schaber, Bohrer und Klingen</b>. Aus Knochen wurden Nadeln, Harpunen und Angelhaken.</p>
+  <p>Zuerst schlugen die Menschen von Steinen Stücke ab, bis eine <b>scharfe Kante</b> entstand. Später gab es <b>Schaber, Bohrer und Klingen</b>. Aus Knochen wurden Nadeln, Harpunen und Angelhaken. Für einen <b>Wurfspeer</b> brauchte man <b>Holz</b> für den Schaft und Stein, Knochen oder <b>Rentiergeweih</b> für die Spitze.</p>
   <div class="box tip">💡 <b>Federn am Pfeil:</b> Sie wurden mit <b>Birkenpech</b> angeklebt. So flogen die Pfeile besser und trafen öfter.</div>
   <h3>Höhlenmalerei</h3><ul><li><b>Farben:</b> Schwarz aus <b>Holzkohle</b>, Braun und Rot aus <b>Ocker</b>. Alles wurde zerrieben und mit <b>Wasser</b> vermischt.</li><li><b>Malwerkzeug:</b> Finger oder Pinsel aus Fell und Gras.</li><li><b>Handabdrücke:</b> Farbe wurde durch ein <b>Blasrohr</b> über die Hand gesprüht.</li></ul>
-  <p>Warum malten die Menschen? Vermutlich gehörten die Bilder zu <b>Ritualen</b>, etwa für <b>Glück bei der Jagd</b>. Vielleicht malten <b>Schamanen</b>, die Medizinmänner der Sippe.</p>
+  <p>Warum malten die Menschen? Vermutlich gehörten die Bilder zu <b>Ritualen</b>, etwa für <b>Glück bei der Jagd</b>. Vielleicht hielten die Menschen auch <b>Erlebnisse</b> fest, wie in einem Bilderbuch, oder warnten Kinder vor <b>Gefahren</b>. Vielleicht malten <b>Schamanen</b>, die Medizinmänner der Sippe.</p>
   <h3>Die Chauvet-Höhle</h3><p>Sie liegt in <b>Frankreich</b> und ist sehr berühmt. Man darf sie <b>nicht besuchen</b>, denn Licht, Wärme und feuchter Atem würden die Bilder zerstören. Nebenan steht eine genaue <b>Nachbildung</b>.</p>
   <h3>Figuren und Musik</h3><p>Es gab Frauen- und Tierfiguren aus Elfenbein, Knochen oder Ton. In der Höhle <b>Hohle Fels</b> auf der <b>Schwäbischen Alb</b> in Deutschland fand man eine sehr alte <b>Flöte</b> aus dem Knochen eines <b>Gänsegeiers</b>.</p>`,
   practice:[
@@ -316,7 +337,8 @@ const CHAPTERS = [
       mc("Wie entstanden Handabdrücke in Höhlen?","Farbe wurde über die Hand gesprüht","Die Hand wurde in den Fels gehauen","Mit einem Stempel aus Metall","Durch Regen"),
       open("Warum darf man die Chauvet-Höhle nicht besichtigen?", [["licht","waerm","atem","zerstoer","beschaedig","kaputt","feucht"]], "Weil Licht, Wärme und der feuchte Atem die Malereien beschädigen würden."),
       mc("Aus welchem Material war die Flöte vom Hohle Fels?","Aus dem Knochen eines Gänsegeiers","Aus Bronze","Aus Plastik","Aus Ton"),
-      open("Wozu dienten die Bilder vermutlich?", [["ritual","jagdglueck","glueck","geist"]], "Sie gehörten vermutlich zu Ritualen, zum Beispiel für Glück bei der Jagd.") ]},
+      open("Wozu dienten die Bilder vermutlich?", [["ritual","jagdglueck","glueck","geist","erlebnis","gefahr","erinner","festhalten","erzaehl","warn"]], "Sie gehörten vermutlich zu Ritualen, zum Beispiel für Glück bei der Jagd. Vielleicht hielten sie auch Erlebnisse fest."),
+      mc("Woraus wurde ein Wurfspeer gebaut?","Aus Holz mit einer Spitze aus Stein, Knochen oder Geweih","Nur aus Ton","Aus Leder und Gras","Aus Bronze und Eisen") ]},
     { type:"pick", id:"u5", title:"Tippe das richtige Wort an", prompt:"Nur ein Wort passt.", lines:["Rote und braune Farbe machten die Menschen aus {*Ocker|Blaubeeren}.","Die Chauvet-Höhle liegt in {Italien|*Frankreich}.","Die alte Flöte wurde in {*Deutschland|Ägypten} gefunden.","Federn klebten sie mit {Honig|*Birkenpech} an den Pfeil.","Medizinmänner nennt man auch {*Schamanen|Nomaden}."] },
     { type:"write", id:"u6", extra:true, title:"Mein Höhlenbild", prompt:"Beschreibe ein Höhlenbild, das du malen würdest. Was zeigt es, welche Farben nimmst du und warum malst du es?", keywords:["Holzkohle","Ocker","Tiere","Jagd","Finger","Pinsel"], muster:"Ich male eine Jagd mit vielen Rentieren. Die Umrisse zeichne ich mit Holzkohle. Für das Fell nehme ich braunen Ocker und verreibe ihn mit den Fingern. Das Bild soll meiner Sippe Glück bei der Jagd bringen." }],
   cards:[["Steinbeil","Stein mit Holzgriff: Man kann kräftiger zuschlagen."],["Schaber, Bohrer, Klinge","Verfeinerte Werkzeuge aus Stein"],["Federn am Pfeil","Sorgen für einen besseren Flug, mit Birkenpech angeklebt"],["Farben der Höhlenmaler","Schwarz aus Holzkohle, Rot und Braun aus Ocker"],["Blasrohrtechnik","Farbe wird über die Hand gesprüht, so entsteht ein Handabdruck."],["Schamane","Medizinmann der Sippe, Verbindung zur Geisterwelt"],["Chauvet-Höhle","Berühmte Höhle mit Malereien in Frankreich"],["Flöte vom Hohle Fels","Sehr altes Musikinstrument aus einem Gänsegeier-Knochen, gefunden auf der Schwäbischen Alb"]],
@@ -368,6 +390,24 @@ const CHAPTERS = [
     mc("Was steckte in seiner Schulter?","Eine Pfeilspitze","Ein Faustkeil","Ein Zahn","Ein Messer aus Eisen") ] }
 ];
 
+// ================= LESESPUR (selbst geschrieben, Karte in extra.js) =================
+// weg = richtige Reihenfolge der Orte. Jeder richtige Ort (außer dem Start) schenkt einen Buchstaben, rückwärts gelesen ergeben sie das Lösungswort.
+const SPUREN = { runa:{ weg:[1,4,7,2,9,5,11], wort:"Fackel", hinweis:"Damit trieben die Jäger das Mammut in eine Richtung.",
+  einleitung:"Runa ist elf Jahre alt und lebt in der Altsteinzeit. Morgen zieht ihre Horde weiter, den Rentieren hinterher. Heute hilft Runa beim Packen.",
+  orte:[
+  { n:1, text:"Die Großmutter rollt vor dem Zelt die Felle zusammen. „Unsere Glut muss mit auf die Reise, Runa“, sagt sie. „Dafür brauchen wir einen Behälter aus Rinde. Geh zu deinem Vater. Er steht an dem Baum mit dem weißen Stamm.“" },
+  { n:4, text:"Der Vater löst vorsichtig ein großes Stück Birkenrinde ab und faltet daraus einen Behälter. „Halte ihn von außen immer feucht, dann verbrennt er nicht. Und nun hol, was hineingehört! Du findest es dort, wo Tag und Nacht jemand wacht.“" },
+  { n:7, text:"Der Feuerwächter legt Runa Glut in den Behälter. „Ohne Feuer hätten wir kein Licht, keine Wärme und keinen Schutz vor Raubtieren. Aber unser Zelt hat einen Riss! Zum Flicken brauchst du Nähgarn. Heute früh haben die Jäger ein Tier mit großem Geweih gebracht. Frag dort.“" },
+  { n:2, text:"Zwei Frauen zerlegen das Rentier mit Faustkeilen. „Hier, nimm die Sehnen, sie geben festes Garn. Bei uns wird nichts weggeworfen! Uns fehlt nur noch etwas Süßes für unterwegs. Geh dorthin, wo gerade ein Korb gefüllt wird.“" },
+  { n:9, text:"Runas Tante sammelt Beeren. „Halt, die da nicht, die sind giftig!“, ruft sie. Dann füllt sie Runa einen Beutel mit guten Beeren. „Schau noch bei deinem Bruder vorbei. Er hat seine Harpune mitgenommen und bekommt gerade nasse Füße.“" },
+  { n:5, text:"Der Bruder zieht stolz einen Fisch aus dem Wasser. „Den räuchern wir, dann hält er sich lange. Hast du alles? Dann komm mit zum Abschied. Großmutter wartet dort, wo die Wände Geschichten erzählen.“" },
+  { n:11, text:"In der Höhle leuchten Tiere aus Ocker und Holzkohle an der Felswand. „Hier halten wir fest, was wir erlebt haben“, sagt die Großmutter. Runa legt ihre Hand an den Stein und ihr Bruder pustet Farbe darüber. Ihr Handabdruck bleibt. Morgen geht die Reise los!" },
+  { n:3, text:"Hier schnitzt ein Mann einen Wurfspeer aus Holz. Die Spitze macht er aus Rentiergeweih." },
+  { n:6, text:"Ganz weit weg steht ein Mammut. Dorthin geht niemand allein!" },
+  { n:8, text:"Dieses Zelt wird gerade abgebaut. Nur das Gerüst aus Holz steht noch, die Tierhäute sind schon eingepackt." },
+  { n:10, text:"Zwei Kinder schleichen einem Hasen nach. So üben sie für die Jagd auf große Tiere." },
+  { n:12, text:"Hier sitzt ein Junge und spielt auf seiner Knochenflöte. Schön, aber beim Packen hilft das nicht." } ] } };
+
 // ================= GROSSER ABSCHLUSSTEST =================
 const pt = (n, t) => Object.assign({ pts:n }, t);
 const FINAL_EXAM = {
@@ -386,7 +426,8 @@ const FINAL_EXAM = {
   { title:"Altsteinzeit", emoji:"🔥", ch:"altsteinzeit", tasks:[
     pt(1, open("Wie heißt das wichtigste Werkzeug der Altsteinzeit?", [["faustkeil"]], "Faustkeil.")),
     pt(3, liste("Nenne drei Vorteile, die das Feuer brachte.", 3, ["waerm","heiz","koch","brat","schuetz","schreck","licht","haert","leim"], "Wärme, Licht, Schutz vor Raubtieren und gekochtes Essen.")),
-    pt(1, open("Erkläre das Wort „Nomaden“.", [["umher","wander","ziehen","kein fest","ohne fest","herum"]], "Das sind Menschen, die ohne festen Wohnort umherziehen.")) ]},
+    pt(1, open("Erkläre das Wort „Nomaden“.", [["umher","wander","ziehen","kein fest","ohne fest","herum"]], "Das sind Menschen, die ohne festen Wohnort umherziehen.")),
+    { t:"order", pts:2, q:"Wie lief eine Mammutjagd ab? Ordne die Schritte.", items:["Früh aufbrechen","Das Mammut verfolgen","Mit Fackeln in die Enge treiben","Mit Wurfspeeren erlegen"] } ]},
   { title:"Mittelsteinzeit", emoji:"🏹", ch:"mittelsteinzeit", tasks:[
     pt(1, mc("Wie veränderte sich die Landschaft?","Gletscher schmolzen und Wälder wuchsen","Alles wurde zu Wüste","Das Eis breitete sich aus","Es gab nur noch Tundra")),
     { t:"order", pts:2, q:"Wie baut man eine Fallgrube? Ordne die Schritte.", items:["Loch graben","Pfähle hineinstellen","Mit Ästen abdecken","Tier zur Falle treiben"] },
@@ -397,7 +438,7 @@ const FINAL_EXAM = {
     pt(1, mc("Wo lebten die ersten Bauern?","Im Fruchtbaren Halbmond","In den Alpen","An der Nordsee","In Australien")),
     pt(1, open("Wozu dienten Gefäße aus Keramik?", [["lager","aufbewahr","wasser","ernte","vorrat","vorraet"]], "Zum Lagern der Ernte und zum Tragen von Wasser.")) ]},
   { title:"Familie, Jagen und Sammeln", emoji:"👨‍👩‍👧", ch:"familie", tasks:[
-    { t:"sort", pts:2, q:"Wofür nutzten die Menschen die Teile der Tiere?", cats:[["e","Essen"],["k","Kleidung"],["n","Nähfaden"]], items:[["Fleisch","e"],["Felle","k"],["Häute","k"],["Sehnen","n"]] },
+    { t:"sort", pts:3, q:"Aus welchem Teil des Rentiers wurde das hergestellt?", cats:[["f","Fell und Haut"],["g","Geweih"],["k","Knochen"],["s","Sehnen"]], items:[["Zelte","f"],["Schuhe","f"],["Harpunen","g"],["Angelhaken","k"],["Kämme","k"],["Nähgarn","s"]] },
     pt(1, open("Von wem lernten Kinder in der Steinzeit?", [["eltern","erwachsen","sippe","vater","mutter"]], "Von ihren Eltern und anderen Erwachsenen.")),
     pt(1, open("Welchen Vorteil hatten Pfeil und Bogen gegenüber der Keule?", [["naeher","nah","entfern","weit","abstand","distanz","fern"]], "Man musste dem Tier nicht so nahe kommen.")) ]},
   { title:"Wohnen und Kleidung", emoji:"🛖", ch:"wohnen", tasks:[

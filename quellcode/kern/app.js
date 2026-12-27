@@ -76,7 +76,8 @@ function chP(id){ if(!P[id]) P[id] = { ex:{}, stars:0, notes:{}, ohneKarten:fals
   if(p.ohneKarten === undefined){ p.ohneKarten = altFertig(CHAPTERS.find(c => c.id === id), p); p.wegPos = null; } return p; }
 // Wer alle Stationen schon geschafft hatte, bevor es die Karten-Runden gab, muss sie nicht nachholen (ohneKarten).
 function altFertig(ch, p){ return pflicht(ch).every(e => e.type === "karten" || (p.ex||{})[e.id]); }
-function muss(ch, e, p){ return e.type !== "karten" || !!(p.ex||{})[e.id] || !(p.ohneKarten === undefined ? altFertig(ch, p) : p.ohneKarten); }
+// neu:true = später ergänzte Übung: Wer den Kapiteltest schon gemacht hat, muss sie nicht nachholen.
+function muss(ch, e, p){ if(e.neu && !(p.ex||{})[e.id] && (p.testDone || p.stars)) return false; return e.type !== "karten" || !!(p.ex||{})[e.id] || !(p.ohneKarten === undefined ? altFertig(ch, p) : p.ohneKarten); }
 function noetig(ch, p){ return pflicht(ch).filter(e => muss(ch, e, p)); }
 function markEx(ch, ex){ const p = chP(ch); planHeute(); if(p.ex[ex]) return ""; p.ex[ex] = true; return creditPlus(CREDIT_STATION); }
 function curName(){ const p = PROF.list.find(x => x.id === PROF.cur); return p ? p.name : ""; }

@@ -62,7 +62,30 @@ function oetziSvg(){
     <path d="M262,112 C262,72 338,72 338,112 C340,156 324,178 300,180 C276,178 260,156 262,112 Z" fill="${haut}" ${SZ}/><path d="M266,134 C272,150 286,144 300,146 C314,144 328,150 334,134 C340,176 320,196 300,196 C280,196 260,176 266,134 Z" fill="#4a3422" ${SZ}/><path d="M290,158 q10,7 20,0" stroke="#e2b48c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="284" cy="122" r="5" fill="#2b2018"/><circle cx="316" cy="122" r="5" fill="#2b2018"/>
     <path d="M252,110 C250,60 276,40 300,40 C324,40 350,60 348,110 C330,100 270,100 252,110 Z" fill="#6b4526" ${SZ}/><path d="M270,70 l6,16 M292,58 l2,18 M314,60 l-2,18 M332,74 l-6,14" stroke="#c29a68" stroke-width="5" stroke-linecap="round"/>`;
 }
+// ---------- Rentier ----------
+function rentierSvg(){
+  const g = (d, w) => `<path d="${d}" fill="none" stroke="#3a2c20" stroke-width="${w + 7}" stroke-linecap="round" stroke-linejoin="round"/>`, h = (d, w, f) => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const geweih = (d, f) => g(d, 9) + h(d, 9, f), bein = (d, f) => g(d, 19) + h(d, 19, f), huf = (x, y) => `<path d="M${x - 14},${y} h28 l6,18 h-40 Z" fill="#3a2c20"/>`;
+  return `<rect x="4" y="4" width="792" height="552" rx="24" fill="#eaf3f7"/><path d="M4,470 C200,440 560,446 796,474 V532 a24,24 0 0 1 -24,24 H28 a24,24 0 0 1 -24,-24 Z" fill="#fff"/>
+    ${bein("M306,372 L296,420 L304,476","#6f5442")}${bein("M500,374 L506,424 L500,476","#6f5442")}${huf(304,480)}${huf(500,480)}
+    ${geweih("M590,196 C560,160 548,118 572,64 M556,132 L528,104 M572,64 L602,40 M572,64 L556,34","#c9ae86")}
+    <path d="M226,262 C240,226 300,222 350,226 C410,230 470,214 520,216 C556,200 580,190 600,190 L640,226 C622,262 588,276 570,306 C556,350 520,378 470,380 C400,384 330,384 280,372 C232,360 212,312 226,262 Z" fill="#8f6c53" ${SZ}/>
+    <path d="M224,270 C200,268 196,300 212,312 C222,306 228,296 230,286 Z" fill="#f1e8dc" ${SZ}/>
+    <path d="M594,196 C606,226 596,262 578,292 C578,312 572,326 564,340 L556,320 L546,338 L540,314 L528,326 C520,290 520,250 532,222 C552,206 574,198 594,196 Z" fill="#f1e8dc" ${SZ}/>
+    <path d="M286,250 l16,8 M330,262 l16,8 M296,300 l16,8 M380,252 l16,8 M430,276 l16,8 M360,312 l16,8 M262,330 l16,8" stroke="#6f5442" stroke-width="5" stroke-linecap="round"/>
+    ${bein("M258,356 L244,416 L252,484","#8f6c53")}${bein("M456,370 L454,424 L450,484","#8f6c53")}${huf(252,488)}${huf(450,488)}
+    <path d="M590,192 C606,176 638,178 654,194 C676,210 704,222 716,236 C724,250 710,262 692,260 C664,258 640,256 622,244 C600,236 584,214 590,192 Z" fill="#a98468" ${SZ}/><path d="M700,228 C714,230 722,242 716,252 C706,258 696,252 696,242 Z" fill="#3a2c20"/><circle cx="650" cy="212" r="6" fill="#25232b"/><path d="M598,192 C580,176 562,178 552,186 C566,200 582,206 598,204 Z" fill="#a98468" ${SZ}/>
+    ${geweih("M616,184 C606,140 612,96 654,52 M614,136 L650,116 L682,122 M650,116 L668,92 M624,98 L590,76 M654,52 L692,44 M654,52 L650,22","#e2caa2")}`;
+}
 const DIAGRAMS = {
+  rentier:{ vb:"0 0 800 560", draw:rentierSvg, items:[
+    { id:"fleisch", name:"Fleisch", keys:["fleisch"], t:[270,284], m:[110,180] },
+    { id:"schulterblatt", name:"Schulterblatt", keys:["schulter"], t:[486,252], m:[430,130] },
+    { id:"geweih", name:"Geweih", keys:["geweih"], t:[614,128], m:[738,150] },
+    { id:"fell", name:"Fell und Haut", keys:["fell","haut"], t:[556,262], m:[694,330] },
+    { id:"sehnen", name:"Sehnen", keys:["sehne"], t:[455,420], m:[610,420] },
+    { id:"magen", name:"Magen", keys:["magen"], t:[392,340], m:[376,440] },
+    { id:"knochen", name:"Knochen", keys:["knochen"], t:[246,420], m:[110,390] } ] },
   zeitstrahl:{ vb:"0 0 930 350", draw:zeitstrahlSvg, items:[
     { id:"wiege", name:"Wiege der Menschheit", keys:["wiege"], t:[135,190], m:[135,120] },
     { id:"alt", name:"Altsteinzeit", keys:["altsteinzeit","altstein"], t:[375,190], m:[375,50] },
