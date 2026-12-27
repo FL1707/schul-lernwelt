@@ -6,7 +6,7 @@ function markerSvg(items, mode){
     let s = `<line x1="${tx}" y1="${ty}" x2="${mx}" y2="${my}" stroke="#25232b" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="5" fill="#25232b"/>`;
     if(mode === "names"){
       const dx = a === "end" ? -8 : a === "start" ? 8 : 0;
-      s += `<text x="${mx+dx}" y="${my}" class="d-lbl" text-anchor="${a}">${it.name}</text>`;
+      s += `<text x="${mx+dx}" y="${my}" class="d-lbl"${it.f ? ` style="fill:${it.f};font-weight:700;font-size:25px"` : ""} text-anchor="${a}">${it.name}</text>`;
     } else {
       const side = a === "middle" ? "" : " side";
       const nx = a === "end" ? -26 : a === "start" ? 26 : 0;
@@ -25,11 +25,11 @@ const SZ = 'stroke="#3a2c20" stroke-width="4" stroke-linejoin="round" stroke-lin
 
 // ---------- Zeitstrahl als Speer ----------
 function zeitstrahlSvg(){
-  const teile = [[40,230,"#f3dfb8","4 200 000","2 400 000"],[230,520,"#e6b87a","2 500 000","9 500"],[520,650,"#cf9a5c","9 500","5 500"],[650,770,"#b98049","5 500","2 200"],[770,890,"#a08363","2 200","800"]];
+  const teile = [[40,230,"#e9e4dc","4 200 000","2 400 000"],[230,520,"#c8452e","2 500 000","9 500"],[520,650,"#2f8f63","9 500","5 500"],[650,770,"#8a7a1d","5 500","2 200"],[770,890,"#dcdfe3","2 200","800"]];
   return `<rect x="30" y="184" width="800" height="16" rx="8" fill="#7b4a2b" ${SZ}/><path d="M826,176 L896,192 L826,208 L840,192 Z" fill="#9aa3aa" ${SZ}/>
     <path d="M806,180 l12,24 M818,180 l-12,24" ${SZ} fill="none"/>
-    ${teile.map(([a, b, f, von, bis], i) => `<rect x="${a}" y="216" width="${b - a}" height="92" fill="${f}" stroke="#3a2c20" stroke-width="2"/>${i ? `<path d="M${a},172 V212" stroke="#d99a1c" stroke-width="6"/>` : ""}<g font-family="Nunito,sans-serif" font-size="17" font-weight="700" fill="#2b2018" text-anchor="middle"><text x="${(a+b)/2}" y="243">${von}</text><text x="${(a+b)/2}" y="267">bis</text><text x="${(a+b)/2}" y="291">${bis}</text></g>`).join("")}
-    <text x="460" y="338" font-family="Nunito,sans-serif" font-size="18" font-weight="700" fill="#6c6774" text-anchor="middle">Alle Zahlen: Jahre vor Christus</text>`;
+    ${teile.map(([a, b, f, von, bis], i) => `<rect x="${a}" y="216" width="${b - a}" height="92" fill="${f}" stroke="#3a2c20" stroke-width="2"/>${i ? `<path d="M${a},172 V212" stroke="#d99a1c" stroke-width="6"/>` : ""}<g font-family="Nunito,sans-serif" font-size="17" font-weight="700" fill="${i > 0 && i < 4 ? "#fff" : "#2b2018"}" text-anchor="middle"><text x="${(a+b)/2}" y="243">${von}</text><text x="${(a+b)/2}" y="267">bis</text><text x="${(a+b)/2}" y="291">${bis}</text></g>`).join("")}
+    <path d="M234,318 V334 H766 V318" fill="none" stroke="#3a2c20" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g font-family="Fredoka,Nunito,sans-serif" text-anchor="middle"><text x="500" y="364" font-size="26" font-weight="600" fill="#2b2018">Steinzeit</text><g font-size="19" fill="#6c6774"><text x="135" y="336">davor</text><text x="830" y="336">danach</text><text x="460" y="396" font-size="17">Alle Zahlen: Jahre vor Christus</text></g></g>`;
 }
 // ---------- Werkzeuge und Waffen ----------
 function werkzeugeSvg(){
@@ -86,11 +86,11 @@ const DIAGRAMS = {
     { id:"sehnen", name:"Sehnen", keys:["sehne"], t:[455,420], m:[610,420] },
     { id:"magen", name:"Magen", keys:["magen"], t:[392,340], m:[376,440] },
     { id:"knochen", name:"Knochen", keys:["knochen"], t:[246,420], m:[110,390] } ] },
-  zeitstrahl:{ vb:"0 0 930 350", draw:zeitstrahlSvg, items:[
+  zeitstrahl:{ vb:"0 0 930 410", draw:zeitstrahlSvg, items:[
     { id:"wiege", name:"Wiege der Menschheit", keys:["wiege"], t:[135,190], m:[135,120] },
-    { id:"alt", name:"Altsteinzeit", keys:["altsteinzeit","altstein"], t:[375,190], m:[375,50] },
-    { id:"mittel", name:"Mittelsteinzeit", keys:["mittelsteinzeit","mittelstein"], t:[585,190], m:[560,120] },
-    { id:"jung", name:"Jungsteinzeit", keys:["jungsteinzeit","jungstein"], t:[710,190], m:[710,50] },
+    { id:"alt", name:"Altsteinzeit", f:"#b03a25", keys:["altsteinzeit","altstein"], t:[375,190], m:[375,50] },
+    { id:"mittel", name:"Mittelsteinzeit", f:"#23744f", keys:["mittelsteinzeit","mittelstein"], t:[585,190], m:[560,120] },
+    { id:"jung", name:"Jungsteinzeit", f:"#746614", keys:["jungsteinzeit","jungstein"], t:[710,190], m:[710,50] },
     { id:"bronze", name:"Bronzezeit", keys:["bronze"], t:[800,190], m:[830,120] } ] },
   werkzeuge:{ vb:"0 0 800 480", draw:werkzeugeSvg, items:[
     { id:"faustkeil", name:"Faustkeil", keys:["faustkeil"], t:[130,170], m:[130,250] },

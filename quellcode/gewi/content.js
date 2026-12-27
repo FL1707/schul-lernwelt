@@ -6,7 +6,13 @@ const mc = (q, ...opts) => ({ t:"mc", q, opts, a:0 });
 const open = (q, keys, muster) => ({ t:"open", q, keys, muster });
 const liste = (q, min, pool, muster) => ({ t:"open", q, min, pool, keys:[pool], muster });
 const wichtig = l => `<h3>⭐ Das Wichtigste</h3><div class="box sum"><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
-const EPOCHEN = [["alt","Altsteinzeit"],["mittel","Mittelsteinzeit"],["jung","Jungsteinzeit"]];
+const EPOCHEN = [["alt","🔥 Altsteinzeit"],["mittel","🏹 Mittelsteinzeit"],["jung","🌾 Jungsteinzeit"]];
+// Die drei Abschnitte nebeneinander, in den Farben der Kapitel 3 bis 5 und des Zeitstrahls
+const epochenKarten = `<div class="epochen" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0">${[
+  ["#c8452e","🔥","Altsteinzeit","2 500 000 – 9 500 v. Chr.","Sie ziehen umher.",[["Leben","Jäger und Sammler"],["Wohnen","Höhleneingänge und Zelte"],["Typisch","Faustkeil und Feuer"],["Klima","oft sehr kalt, Eiszeiten"]]],
+  ["#2f8f63","🏹","Mittelsteinzeit","9 500 – 5 500 v. Chr.","Sie bleiben oft mehrere Monate.",[["Leben","Jäger und Sammler"],["Wohnen","gern am Wasser"],["Typisch","Mikrolithen, Pfeil und Bogen"],["Klima","wärmer, Wälder wachsen"]]],
+  ["#8a7a1d","🌾","Jungsteinzeit","5 500 – 2 200 v. Chr.","Sie werden sesshaft.",[["Leben","Bauern mit Feldern und Vieh"],["Wohnen","Häuser"],["Typisch","Steinbeil und Tongefäße"],["Klima","warm, gut für Getreide"]]]
+].map(([f, e, n, zeit, kern, z]) => `<section style="border:3px solid ${f};border-radius:18px;overflow:hidden;background:#fff"><div style="background:${f};color:#fff;padding:12px 14px"><div style="font:600 22px Fredoka,sans-serif">${e} ${n}</div><div style="font-weight:700">${zeit}</div></div><div style="padding:12px 14px"><p style="margin:0 0 8px;font-weight:800;font-size:18px;color:${f}">${kern}</p>${z.map(([a, b]) => `<p style="margin:6px 0"><b>${a}:</b> ${b}</p>`).join("")}</div></section>`).join("")}</div>`;
 
 const CHAPTERS = [
 // ================================================================ 1
@@ -14,12 +20,10 @@ const CHAPTERS = [
   learn: wichtig(["Die Steinzeit begann vor rund <b>2,6 Millionen Jahren</b> und endete etwa <b>2000 v. Chr.</b>","Sie heißt so, weil die Menschen Werkzeuge und Waffen vor allem aus <b>Stein</b> machten.","Es gibt drei Abschnitte: <b>Altsteinzeit, Mittelsteinzeit, Jungsteinzeit</b>.","Danach kam die <b>Bronzezeit</b>."])
   + `<h3>Der Zeitstrahl</h3><div class="dg" data-d="zeitstrahl"></div>
   <p class="small">Die Abstände sind nicht maßstabsgetreu: Die Altsteinzeit war viel, viel länger als alle anderen Abschnitte zusammen.</p>
-  <div class="scroll"><table class="tbl"><tr><th>Abschnitt</th><th>Von – bis (v. Chr.)</th><th>Typisch</th></tr>
-  <tr><td>Wiege der Menschheit</td><td>4 200 000 – 2 400 000</td><td>erste Vorfahren in Afrika</td></tr>
-  <tr><td>Altsteinzeit</td><td>2 500 000 – 9 500</td><td>Faustkeil, Feuer, Jäger und Sammler</td></tr>
-  <tr><td>Mittelsteinzeit</td><td>9 500 – 5 500</td><td>Mikrolithen, Harpune, Pfeil und Bogen</td></tr>
-  <tr><td>Jungsteinzeit</td><td>5 500 – 2 200</td><td>Häuser, Ackerbau, Viehzucht, Töpfern</td></tr>
-  <tr><td>Bronzezeit</td><td>2 200 – 800</td><td>Werkzeuge aus Metall, Handel</td></tr></table></div>
+  <h3>Die drei Abschnitte im Vergleich</h3>
+  <p>Achte besonders darauf, <b>wie lange die Menschen an einem Ort blieben</b>. Daran erkennst du die Abschnitte am besten.</p>
+  ${epochenKarten}
+  <p><b>Davor</b> (ab etwa 4 200 000 v. Chr.): die Wiege der Menschheit mit den ersten Vorfahren in Afrika. <b>Danach</b> (2 200 – 800 v. Chr.): die Bronzezeit mit Werkzeugen aus Metall.</p>
   <h3>Wie die Steinzeit endete</h3><p>Die Menschen entdeckten die <b>Bronze</b>. Sie ist ein Metall und ersetzte die Steinwerkzeuge. Es entstanden <b>Handelsstraßen</b> und <b>befestigte Dörfer</b>. Der <b>Bronzegießer</b> war ein angesehener Beruf.</p>
   <div class="box tip">💡 <b>Mikrolithen</b> kommt aus dem Griechischen: <i>mikros</i> = klein, <i>lithos</i> = Stein. Also: kleine Steinspitzen.</div>`,
   practice:[
