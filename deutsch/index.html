@@ -385,6 +385,10 @@ textarea.ans.big{min-height:170px}
 .time{list-style:none;padding:0!important;margin:12px 0}.time li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.time b:first-child{font-family:Fredoka;font-size:19px;color:var(--c)}
 em{font-style:normal;font-weight:800;color:var(--c)}
 .toprow{flex-wrap:wrap;gap:8px}@media(max-width:520px){.tbl,.scroll{display:block;max-width:100%;overflow-x:auto}.scroll .tbl{display:table;max-width:none}}.frueher a{display:block;margin-top:8px;font-weight:800;color:var(--ink)}#pandere{margin-top:10px}
+.pkaps{display:grid;gap:10px;margin:8px 0}.pkap{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.pkap[open]{border-color:var(--c)}
+.pkap>summary{cursor:pointer;list-style:none;padding:12px 44px 12px 14px;position:relative}.pkap>summary::-webkit-details-marker{display:none}.pkap>summary::after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--c)}.pkap[open]>summary::after{transform:translateY(-50%) rotate(180deg)}
+.pkt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}.pkt>b{flex:1}.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:4px 14px;margin-top:6px;font-size:13px;color:var(--muted)}.pks b{color:var(--ink)}
+.pkinhalt{padding:4px 14px 14px;border-top:1.5px solid var(--line)}.pkinhalt .seg{flex-wrap:wrap;margin:10px 0}.pkinhalt .reva,.pkinhalt .revs{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1846,6 +1850,21 @@ function drawVoiceBox(host){
 }
 
 // ================= Elternansicht =================
+// Aufgeklappte Kapitel-Kachel: alle Fragen des Kapiteltests mit der Antwort des Kindes, wählbar für die letzten Versuche
+function testAntworten(host, ch, D){
+  const p = D[ch.id] || {}, tests = (p.tests || []).slice().reverse();
+  if(!tests.length){
+    if(!(p.testDone || p.stars)){ host.innerHTML = `<p class="small">Der Kapiteltest wurde noch nicht gemacht.</p>`; return; }
+    const qs = D.qs || {}; // Tests aus der Zeit, als nur richtig und falsch gezählt wurde
+    host.innerHTML = `<p class="small">Bei diesem Test wurden die einzelnen Antworten noch nicht gespeichert. Das passiert ab dem nächsten Versuch. Bis dahin seht ihr hier, wie oft jede Frage insgesamt richtig oder falsch war (Übungen und Tests zusammen).</p>` +
+      ch.test.map(q => { const x = qs[qidOf(ch.id, q)]; return `<div class="revitem ${!x ? "" : x.w ? (x.r ? "part" : "bad") : "ok"}"><div class="revh"><span></span><b>${x ? `${x.r}× richtig · ${x.w}× falsch` : "nicht erfasst"}</b></div><div class="revq">${esc(q.q)}</div><div class="revs"><small>Richtig ist:</small>${esc(solPlain(q))}</div></div>`; }).join(""); return; }
+  const wahl = el("div", { class:"seg" }), liste = el("div"); host.append(wahl, liste);
+  const zeige = k => { const t = tests[k], r = t.l.filter(x => x.ok).length, selbst = t.l.filter(x => x.ok && x.selbst).length;
+    [...wahl.children].forEach((b, i) => b.classList.toggle("on", i === k));
+    liste.innerHTML = `<p><b>${r} von ${t.n} richtig</b>${t.l.length < t.n ? ` · abgebrochen nach ${t.l.length} ${t.l.length === 1 ? "Frage" : "Fragen"}` : ""}${selbst ? `<br><span class="small">✋ Davon hat das Kind ${selbst === 1 ? "1 Antwort" : selbst + " Antworten"} selbst als richtig bewertet. Schaut dort am besten kurz drüber.</span>` : ""}</p>` +
+      t.l.map((x, i) => `<div class="revitem ${x.ok ? (x.selbst ? "part" : "ok") : "bad"}"><div class="revh"><span>Frage ${i+1}</span><b>${x.ok ? (x.selbst ? "✋ selbst als richtig bewertet" : "✅ richtig") : "❌ falsch"}</b></div><div class="revq">${esc(x.q)}</div><div class="reva"><small>Antwort:</small>${esc(x.a) || "–"}</div>${x.ok && x.a === x.s ? "" : `<div class="revs"><small>${x.ok ? "Musterlösung:" : "Richtig ist:"}</small>${esc(x.s)}</div>`}</div>`).join(""); };
+  tests.forEach((t, k) => wahl.appendChild(el("button", { type:"button", class:"segb", onclick:() => zeige(k) }, new Date(t.at).toLocaleDateString("de-DE", { day:"numeric", month:"numeric" }) + ", " + new Date(t.at).toLocaleTimeString("de-DE", { hour:"2-digit", minute:"2-digit" }) + " Uhr")));
+  zeige(0); }
 function renderParents(){
   stopSpeak();
   app.innerHTML = pageHead("Elternansicht", "👪", "#25232b", "Lernstand der Kinder") + `<main class="content" id="pc" style="--c:#2f6fd0"></main>`;
@@ -1867,9 +1886,9 @@ function renderParents(){
       const r = seen.reduce((s,x)=>s+qs[x.id].r,0), w = seen.reduce((s,x)=>s+qs[x.id].w,0);
       const firm = bank.filter(x => qs[x.id] && qs[x.id].box >= 3).length;
       const p = D[ch.id] || { ex:{}, stars:0 };
-      return `<tr><td>${ch.emoji} ${esc(ch.title)}</td><td>${starsHtml(p.stars||0)}<br><span class="small">${noetig(ch, p).filter(e=>(p.ex||{})[e.id]).length}/${noetig(ch, p).length} Pflicht · ${Object.keys(p.ex||{}).length}/${ch.practice.length} alle · Test ${p.testDone||p.stars?"✅":"–"}</span></td>
-        <td>${r+w ? Math.round(r/(r+w)*100) + " %" : "–"}<br><span class="small">${r+w} Antworten</span></td>
-        <td><div class="minibar" title="${firm} von ${bank.length}"><i style="width:${Math.round(firm/bank.length*100)}%"></i></div><span class="small">${firm} von ${bank.length} Fragen sicher</span></td></tr>`;
+      return `<details class="pkap" data-ch="${ch.id}"><summary><div class="pkt"><b>${ch.emoji} ${esc(ch.title)}</b>${starsHtml(p.stars||0)}</div><div class="pks"><div><b>${noetig(ch, p).filter(e=>(p.ex||{})[e.id]).length}/${noetig(ch, p).length}</b> Pflicht · ${Object.keys(p.ex||{}).length}/${ch.practice.length} alle · Test ${p.testDone||p.stars?"✅":"–"}</div>
+        <div><b>${r+w ? Math.round(r/(r+w)*100) + " %" : "–"}</b> richtig · ${r+w} Antworten</div>
+        <div><div class="minibar"><i style="width:${Math.round(firm/bank.length*100)}%"></i></div>${firm} von ${bank.length} Fragen sicher</div></div></summary><div class="pkinhalt"></div></details>`;
     }).join("");
     const worst = Object.entries(qs).filter(([id,x]) => x.w > 0 && QMAP[id]).sort((a,b) => (b[1].w - b[1].r*0.5) - (a[1].w - a[1].r*0.5)).slice(0, 10);
     const hist = D.examHist || [];
@@ -1882,7 +1901,8 @@ function renderParents(){
       <h3>Beantwortete Fragen – letzte 14 Tage</h3>
       <div class="days">${d14.map(([d,n]) => `<div title="${n}"><i style="height:${Math.round(n/mx*100)}%"></i><b>${n||""}</b><span>${dayLabel(d).split(",")[0]}</span></div>`).join("")}</div>
       <h3>Kapitel</h3>
-      <table class="tbl ptbl"><tr><th>Kapitel</th><th>Test & Übungen</th><th>Trefferquote</th><th>Gefestigt</th></tr>${rows}</table>
+      <p class="small">Tippe auf ein Kapitel. Dann siehst du, wie die Fragen im Kapiteltest beantwortet wurden.</p>
+      <div class="pkaps">${rows}</div>
       <p class="small">„Sicher“ heißt: Die Frage wurde mindestens dreimal in Folge richtig beantwortet.</p>
       <h3>Lernweg</h3>
       <label class="offenwahl"><input type="checkbox" id="poffen"${D.offen ? " checked" : ""}> <span>Alle Stationen und Kapiteltests für ${esc(name)} öffnen</span></label>
@@ -1894,6 +1914,7 @@ function renderParents(){
       ${hist.length ? `<table class="tbl"><tr><th>Datum</th><th>Punkte</th><th>Note</th></tr>${hist.slice().reverse().map(h => `<tr><td>${new Date(h.at).toLocaleDateString("de-DE")}</td><td>${h.points} / ${h.max}</td><td><b>${h.grade}</b> (${h.word})</td></tr>`).join("")}</table>` : `<p class="small">Noch nicht geschrieben.</p>`}
       ${READ_ALOUD ? `<h3>🔊 Vorlesestimme (für dieses Gerät)</h3><div class="voicebox" id="vbox"></div>` : ""}
       <details class="check"><summary>Profil verwalten</summary><div class="row"><button class="btn ghost small" id="pren">Umbenennen</button><button class="btn ghost small" id="pdel">Profil von ${esc(name)} löschen</button></div></details>`;
+    box.querySelectorAll(".pkap").forEach(k => k.addEventListener("toggle", () => { const i = $(".pkinhalt", k); if(k.open && !i.firstChild) testAntworten(i, CHAPTERS.find(c => c.id === k.dataset.ch), D); }));
     if(READ_ALOUD) drawVoiceBox($("#vbox"));
     $("#poffen").onchange = e => { D.offen = e.target.checked; if(sel === PROF.cur) save(); else try { localStorage.setItem(progKey(sel), JSON.stringify(D)); } catch(err) {} };
     $("#pren").onclick = () => { const n = prompt("Neuer Name (in allen Fächern gleich schreiben, damit das Credit-Konto zusammenbleibt):", name); if(n && n.trim() && !PROF.list.some(p => p.id !== sel && Konto.gleich(p.name, n))){ PROF.list.find(p => p.id === sel).name = n.trim(); saveProf(); draw(); } };
@@ -2358,7 +2379,7 @@ function questionWidget(q, onDone){
         b.classList.add(ok ? "ok" : "bad");
         if(!ok) box.querySelectorAll(".opt")[opts.findIndex(x=>x.i===q.a)].classList.add("ok");
         w.appendChild(el("div", { class:"fb " + (ok?"ok":"bad") }, ok ? "Richtig! 👍" : "Nicht ganz – die richtige Antwort ist grün markiert."));
-        onDone(ok);
+        onDone(ok, o);
       };
       box.appendChild(b);
     });
@@ -2373,7 +2394,7 @@ function questionWidget(q, onDone){
       w.dataset.done = "1"; inp.readOnly = true; btn.remove();
       const ok = exact(q.a, inp.value, q.gross);
       w.appendChild(el("div", { class:"fb " + (ok?"ok":"bad") }, ok ? "Richtig! 👍" : `${q.gross && exact(q.a, inp.value) ? GROSS_TIPP : "Nicht ganz."} Richtig ist: <b>${esc(q.a[0])}</b>`));
-      onDone(ok);
+      onDone(ok, inp.value.trim());
     };
     inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); btn.click(); } };
   } else {
@@ -2386,14 +2407,14 @@ function questionWidget(q, onDone){
       w.dataset.done = "1"; ta.readOnly = true; btn.remove();
       if(checkOpen(q, ta.value)){
         w.appendChild(el("div", { class:"fb ok" }, `Richtig! 👍<div class="muster"><small>Musterlösung:</small> ${esc(q.muster)}</div>`));
-        onDone(true);
+        onDone(true, ta.value.trim());
       } else {
         const fb = el("div", { class:"fb maybe" }, `<div class="muster"><small>Vergleiche mit der Musterlösung:</small> ${esc(q.muster)}</div><div class="self">Hast du das Gleiche gemeint?</div>`);
         const row = el("div", { class:"row" });
         const yes = el("button", { class:"btn small ghost" }, "✅ Ja, stimmt");
         const no = el("button", { class:"btn small ghost" }, "❌ Nein, noch nicht");
-        yes.onclick = () => { row.remove(); fb.className = "fb ok"; fb.insertAdjacentHTML("afterbegin","Gut gemacht! 👍"); onDone(true); };
-        no.onclick = () => { row.remove(); fb.className = "fb bad"; fb.insertAdjacentHTML("afterbegin","Merk dir die Musterlösung. 💪"); onDone(false); };
+        yes.onclick = () => { row.remove(); fb.className = "fb ok"; fb.insertAdjacentHTML("afterbegin","Gut gemacht! 👍"); onDone(true, ta.value.trim(), true); };
+        no.onclick = () => { row.remove(); fb.className = "fb bad"; fb.insertAdjacentHTML("afterbegin","Merk dir die Musterlösung. 💪"); onDone(false, ta.value.trim(), true); };
         row.append(yes, no); fb.appendChild(row); w.appendChild(fb);
       }
     };
@@ -2677,6 +2698,11 @@ function exKarten(ch, ex, c){
 }
 
 // ================= Test =================
+// Antworten der letzten Kapiteltests für die Elternansicht: tests = [{ at, n, l:[{ q:Frage, a:Antwort, s:Lösung, ok, selbst }] }], neuester zuletzt
+const TESTS_MAX = 5;
+function testMerken(id, start, n, q, ok, a, selbst){ const p = chP(id); if(!p.tests) p.tests = [];
+  let t = p.tests.find(x => x.at === start); if(!t){ t = { at:start, n, l:[] }; p.tests.push(t); p.tests = p.tests.slice(-TESTS_MAX); }
+  t.l.push(Object.assign({ q:q.q, a:String(a || "").slice(0, 600), s:solPlain(q), ok:ok ? 1 : 0 }, selbst ? { selbst:1 } : {})); save(); }
 function renderTest(ch, c){
   const p = chP(ch.id);
   if(!testOffen(ch)){ const n = noetig(ch, p).filter(e => !p.ex[e.id]).length;
@@ -2689,7 +2715,7 @@ function renderTest(ch, c){
   const b = el("button", { class:"btn" }, "Test starten"); intro.append(el("br"), b); c.appendChild(intro);
   b.onclick = () => {
     c.innerHTML = "";
-    const qs = shuffle(ch.test); let i = 0, right = 0;
+    const qs = shuffle(ch.test), start = Date.now(); let i = 0, right = 0;
     const prog = el("div", { class:"prog" }); const holder = el("div"); c.append(prog, holder);
     const next = () => {
       if(i >= qs.length){
@@ -2704,8 +2730,8 @@ function renderTest(ch, c){
         return;
       }
       prog.textContent = `Frage ${i+1} von ${qs.length}`;
-      const w = questionWidget(qs[i], ok => {
-        if(ok) right++; record(qidOf(ch.id, qs[i]), ok);
+      const w = questionWidget(qs[i], (ok, antwort, selbst) => {
+        if(ok) right++; testMerken(ch.id, start, qs.length, qs[i], ok, antwort, selbst); record(qidOf(ch.id, qs[i]), ok);
         const nb = el("button", { class:"btn" }, i+1 < qs.length ? "Nächste Frage →" : "Ergebnis anzeigen");
         nb.onclick = () => { nb.remove(); i++; next(); };
         w.appendChild(nb);
